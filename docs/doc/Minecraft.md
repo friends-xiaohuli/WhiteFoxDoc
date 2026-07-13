@@ -489,6 +489,7 @@ title: "Minecraft!"
 | @呦梦则吖 | [【只要听话就不会死】](https://www.bilibili.com/video/BV1XpTizZE6x) | 25.06.10 | - |
 | @诸天任我游 | [【我的世界  不听话就会死   遗憾落败】](https://www.bilibili.com/video/BV1aXRzYGEo5) | 25.04.06 | - |
 | @蛙蛙大天才 | [【我的世界！只要听话就不会死！】](https://www.douyin.com/video/7596684765818850610) | 26.01.18 | 仅dy源 |
+| @柏玥玥BY | [【听话就不会死】倒霉熊不是停播了吗】](https://www.bilibili.com/video/BV18gEj6LESF) | 26.06.12 | - |
 
 ##### tag标签
 
