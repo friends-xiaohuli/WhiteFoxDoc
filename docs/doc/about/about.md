@@ -86,19 +86,6 @@ title: "关于白狐"
   ]"
 />
 
-<Links
-  :grid="1"
-  :items="[
-    {
-      image: '/assets/adastra/icon.jpg',
-      name: '蔚蓝天际线 AD-ASTRA',
-      desc: '',
-      link: '/posts/Miaocraft/adastra',
-      linkText: '点击跳转'
-    }
-  ]"
-/>
-
 <div style="display:flex; justify-content:center; gap:20px;">
   <img src="/assets/avatar_activity_FD.png" alt="提丰" style="width:100px;" />
 </div>

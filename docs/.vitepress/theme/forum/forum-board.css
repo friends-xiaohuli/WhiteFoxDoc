@@ -29,20 +29,6 @@
   white-space: nowrap;
 }
 
-.forum-browse-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  width: fit-content;
-  max-width: 100%;
-  margin-bottom: 1rem;
-  padding: 0.25rem;
-  border: 1px solid var(--browse-border);
-  border-radius: 1.25rem;
-  background: var(--browse-surface);
-}
-
-.forum-browse-categories button,
 .forum-browse-view button,
 .forum-browse-saved,
 .forum-browse-mobile-filters {
@@ -56,7 +42,6 @@
   overflow-wrap: anywhere;
 }
 
-.forum-browse-categories button[aria-pressed='true'],
 .forum-browse-view button[aria-pressed='true'],
 .forum-browse-saved[aria-pressed='true'],
 .forum-browse-pagination button[aria-current='page'] {
@@ -64,7 +49,6 @@
   color: var(--browse-accent);
 }
 
-.forum-browse-categories button:hover,
 .forum-browse-view button:hover,
 .forum-browse-saved:hover,
 .forum-browse-mobile-filters:hover,

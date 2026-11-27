@@ -30,11 +30,6 @@
   line-height: 1.2;
 }
 
-.forum-shell .forum-board-intro {
-  margin: 0.4rem 0 0;
-  color: var(--vp-c-text-2);
-}
-
 .forum-tag {
   display: inline-flex;
   align-items: center;
@@ -59,13 +54,6 @@
   height: 1px;
   overflow: hidden;
   visibility: hidden;
-}
-
-.forum-shell .forum-wide-image {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--forum-edge);
-  border-radius: 0.6rem;
 }
 
 .forum-shell .vp-doc div[class*='language-'] {

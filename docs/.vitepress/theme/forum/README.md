@@ -70,7 +70,7 @@ forum:
 ```
 
 - `title`、`forum.category` 和 `forum.published` 是每篇帖子的基本字段。日期写成带引号的 `YYYY-MM-DD`，版本号也建议加引号。
-- `collection` 可选，用于顶部的系列入口。Miaocraft 的侧栏根据该分区的帖子生成「类别」「游戏版本」「标签」「运行环境」选项。
+- 帖子列表只收录 `collection: Miaocraft` 的帖子，侧栏根据这些帖子生成「类别」「游戏版本」「标签」「运行环境」选项。
 - 类别为 `模组` 的帖子可用 `loaders` 登记 `Fabric`、`Forge`、`NeoForge`，对应选项出现在「模组」下。各版本的 `gameVersions` 和 `loaders` 也会收录到兼容性里。`environments` 填写 `客户端`、`服务端`，支持同时填写。
 - Miaocraft 的主题标签按以下顺序显示：存储、地形、管理、机制、交通、经济、科技、依赖库、冒险、魔法、社交、生物、实用、食物、小游戏、阴间、优化、装备、装饰。标签选项只显示已有帖子登记的值。`tags` 中的其他词仍可用于搜索。
 - `summary`、`thumbnail`、`authors` 和 `updated` 可在列表卡片和详情中复用。`stats.downloads` 和 `stats.followers` 可以填写已有的统计值。详情页的浏览量由 Vercount 按页面统计，无需在帖子中填写。

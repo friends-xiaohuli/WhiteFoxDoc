@@ -1,4 +1,4 @@
-import { isMiaocraftCollection, miaocraftTags, normalizeLabel, runtimeEnvironments } from './metadata'
+import { miaocraftTags, normalizeLabel, runtimeEnvironments } from './metadata'
 import { formatPostPath } from './saved-posts'
 import type { ForumThread } from './types'
 
@@ -27,7 +27,6 @@ export const sortKeys = Object.keys(sortLabels) as ForumSort[]
 
 export interface ForumBoardState extends Record<ForumFacet, string[]> {
   query: string
-  collection: string
   sort: ForumSort
   perPage: number
   view: 'list' | 'grid'
@@ -58,7 +57,6 @@ export function readBoardState(params = new URLSearchParams()): ForumBoardState 
   const page = /^\d+$/.test(pageText) ? Number(pageText) : 1
   return {
     query: params.get('q')?.trim() ?? '',
-    collection: params.get('collection')?.trim() ?? '',
     category: uniqueLabels(params.getAll('category')),
     version: uniqueLabels(params.getAll('version')),
     loader: uniqueLabels(params.getAll('loader')),
@@ -73,9 +71,10 @@ export function readBoardState(params = new URLSearchParams()): ForumBoardState 
 }
 
 export function writeBoardState(params: URLSearchParams, state: ForumBoardState) {
+  // Older filter links carried a collection that is now implicit.
+  params.delete('collection')
   const fields = {
     q: state.query,
-    collection: state.collection,
     sort: state.sort === defaultSort ? '' : state.sort,
     perPage: state.perPage === defaultPageSize ? '' : String(state.perPage),
     view: state.view === 'list' ? '' : state.view,
@@ -97,7 +96,7 @@ function facetValues(thread: ForumThread, facet: ForumFacet) {
   return typeof value === 'string' ? [value] : value ?? []
 }
 
-export function filterOptions(threads: readonly ForumThread[], facet: ForumFacet, collection = '') {
+export function filterOptions(threads: readonly ForumThread[], facet: ForumFacet) {
   const eligible = facet === 'loader' ? threads.filter(thread => normalizeLabel(thread.category) === modCategory) : threads
   const labels = uniqueLabels(eligible.flatMap(thread => facetValues(thread, facet)))
   const registered = new Set(labels.map(normalizeLabel))
@@ -109,7 +108,7 @@ export function filterOptions(threads: readonly ForumThread[], facet: ForumFacet
   }
   if (facet === 'loader') return modLoaders.filter(loader => registered.has(normalizeLabel(loader)))
   if (facet === 'environment') return runtimeEnvironments.filter(environment => registered.has(environment))
-  if (facet === 'tag' && isMiaocraftCollection(collection)) return miaocraftTags.filter(tag => registered.has(tag))
+  if (facet === 'tag') return miaocraftTags.filter(tag => registered.has(tag))
   return labels.sort(facet === 'version'
     ? (a, b) => labelOrder.compare(b, a)
     : labelOrder.compare)
@@ -117,13 +116,10 @@ export function filterOptions(threads: readonly ForumThread[], facet: ForumFacet
 
 export function scopeBoardFilters(state: ForumBoardState, threads: readonly ForumThread[]) {
   const next = { ...state }
-  const showMiaocraftFilters = isMiaocraftCollection(state.collection)
   for (const facet of facetKeys) {
-    if (!showMiaocraftFilters && facet !== 'tag') {
-      next[facet] = []
-    } else if (state[facet].length) {
+    if (state[facet].length) {
       const selected = new Set(state[facet].map(normalizeLabel))
-      next[facet] = filterOptions(threads, facet, state.collection).filter(value => selected.has(normalizeLabel(value)))
+      next[facet] = filterOptions(threads, facet).filter(value => selected.has(normalizeLabel(value)))
     }
   }
   if (next.loader.length && !next.category.includes(modCategory)) next.category = [modCategory, ...next.category]

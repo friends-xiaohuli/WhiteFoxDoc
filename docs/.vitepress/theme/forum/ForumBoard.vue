@@ -30,8 +30,7 @@ const versionSearch = ref('')
 const mobileFiltersOpen = ref(false)
 const savedPosts = shallowRef<SavedPosts>(new Map())
 const savedPaths = computed(() => new Set(savedPosts.value.keys()))
-const collections = uniqueLabels(threads.map(thread => thread.collection ?? ''))
-const collectionThreads = computed(() => threadsInCollection(state.value.collection))
+const miaocraftThreads = threads.filter(thread => isMiaocraftCollection(thread.collection))
 const boardId = useId()
 const filterId = `${boardId}-filters`
 const countFormat = new Intl.NumberFormat('zh-CN')
@@ -44,7 +43,7 @@ type HistoryMode = 'push' | 'replace'
 
 const availableSorts = computed(() => sortKeys.filter((sort) => {
   if ((sort === 'downloads' || sort === 'followers') && sort !== state.value.sort) {
-    return threads.some(thread => typeof thread.stats?.[sort] === 'number')
+    return miaocraftThreads.some(thread => typeof thread.stats?.[sort] === 'number')
   }
   return true
 }))
@@ -57,20 +56,18 @@ const sizeModel = computed({
   set: perPage => changeBoard({ perPage }),
 })
 
-const showMiaocraftFilters = computed(() => isMiaocraftCollection(state.value.collection))
 const sidebarFacets = facetKeys.filter(facet => facet !== 'loader')
 
 function facetOptions(facet: ForumFacet) {
   const selected = new Set(state.value[facet].map(normalizeLabel))
-  return filterOptions(collectionThreads.value, facet, state.value.collection).map(value => {
+  return filterOptions(miaocraftThreads, facet).map(value => {
     const key = normalizeLabel(value)
     return { key, value, checked: selected.has(key) }
   })
 }
 
-const modLoaderOptions = computed(() => showMiaocraftFilters.value ? facetOptions('loader') : [])
+const modLoaderOptions = computed(() => facetOptions('loader'))
 const filterGroups = computed(() => {
-  if (!showMiaocraftFilters.value) return []
   return sidebarFacets.map(key => {
     const options = facetOptions(key)
     const search = key === 'version' ? normalizeLabel(versionSearch.value) : ''
@@ -85,7 +82,7 @@ const appliedFacets = computed(() => facetKeys.flatMap(facet =>
 const hasFilters = computed(() => Boolean(
   state.value.query || state.value.savedOnly || appliedFacets.value.length,
 ))
-const results = computed(() => selectThreads(collectionThreads.value, state.value, savedPaths.value))
+const results = computed(() => selectThreads(miaocraftThreads, state.value, savedPaths.value))
 
 function hasSavedUpdate(thread: typeof threads[number]) {
   const seen = savedPosts.value.get(formatPostPath(thread.url))
@@ -141,23 +138,11 @@ function clampPage() {
   }
 }
 
-function threadsInCollection(collection: string) {
-  const key = normalizeLabel(collection)
-  if (!key) return threads
-  return threads.filter(thread => normalizeLabel(thread.collection ?? '') === key)
-}
-
-function scopeBoardState(board: ForumBoardState): ForumBoardState {
-  const collection = collections.find(label => normalizeLabel(label) === normalizeLabel(board.collection)) ?? ''
-  return scopeBoardFilters({ ...board, collection }, threadsInCollection(collection))
-}
-
 function restoreLocation() {
   if (!isBoardLocation()) return
   syncedSearch = window.location.search
   editingSearch = false
-  const next = scopeBoardState(readBoardState(new URLSearchParams(syncedSearch)))
-  if (next.collection !== state.value.collection) resetSidebar()
+  const next = scopeBoardFilters(readBoardState(new URLSearchParams(syncedSearch)), miaocraftThreads)
   state.value = next
   searchInput.value = next.query
   clampPage()
@@ -170,7 +155,7 @@ function refreshSaved() {
     const storage = window.localStorage
     posts = readSavedPosts(storage)
     let initialized = false
-    for (const thread of threads) {
+    for (const thread of miaocraftThreads) {
       const path = formatPostPath(thread.url)
       if (posts.get(path) === null) {
         // Old bookmarks have no last-viewed revision. Use the current post as their starting point.
@@ -221,7 +206,7 @@ onBeforeUnmount(() => {
 })
 
 function changeBoard(patch: Partial<ForumBoardState>, mode: HistoryMode = 'push') {
-  state.value = scopeBoardState({ ...state.value, page: 1, ...patch })
+  state.value = scopeBoardFilters({ ...state.value, page: 1, ...patch }, miaocraftThreads)
   syncUrl(mode)
 }
 
@@ -240,17 +225,6 @@ function finishSearch() {
   editingSearch = false
 }
 
-function resetSidebar() {
-  versionSearch.value = ''
-  mobileFiltersOpen.value = false
-}
-
-function chooseCollection(collection: string) {
-  if (collection === state.value.collection) return
-  resetSidebar()
-  changeBoard({ collection, tag: [] })
-}
-
 function toggleFacet(facet: ForumFacet, value: string) {
   const key = normalizeLabel(value)
   const selected = state.value[facet]
@@ -266,8 +240,8 @@ function toggleFacet(facet: ForumFacet, value: string) {
 function resetFilters() {
   searchInput.value = ''
   versionSearch.value = ''
-  const { collection, sort, perPage, view } = state.value
-  changeBoard({ ...readBoardState(), collection, sort, perPage, view })
+  const { sort, perPage, view } = state.value
+  changeBoard({ ...readBoardState(), sort, perPage, view })
 }
 
 function changeView(view: ForumBoardState['view']) {
@@ -280,18 +254,7 @@ function goToPage(page: number) {
 </script>
 
 <template>
-  <section class="forum-browse" aria-label="浏览帖子">
-    <div class="forum-browse-categories" role="group" aria-label="帖子系列">
-      <button type="button" :aria-pressed="!state.collection" @click="chooseCollection('')">全部</button>
-      <button
-        v-for="collection in collections"
-        :key="collection"
-        type="button"
-        :aria-pressed="state.collection === collection"
-        @click="chooseCollection(collection)"
-      >{{ collection }}</button>
-    </div>
-
+  <section class="forum-browse" aria-label="浏览 Miaocraft 帖子">
     <div class="forum-browse-layout" :class="{ 'has-filters': filterGroups.length }">
       <div class="forum-browse-head">
         <div class="forum-browse-search" role="search" aria-label="帖子搜索">
@@ -472,7 +435,7 @@ function goToPage(page: number) {
             </a>
           </li>
         </ul>
-        <p v-else class="forum-browse-empty">{{ threads.length ? '没有符合条件的帖子。' : '暂无帖子。' }}</p>
+        <p v-else class="forum-browse-empty">{{ miaocraftThreads.length ? '没有符合条件的帖子。' : '暂无帖子。' }}</p>
       </div>
     </div>
   </section>

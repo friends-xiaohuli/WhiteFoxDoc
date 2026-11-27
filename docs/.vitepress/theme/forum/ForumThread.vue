@@ -62,16 +62,13 @@ const compatibility = computed(() => ([
 }))
 
 function filterHref(filter: Filter, value: string) {
-  const collection = props.thread.collection?.trim()
-  const isMiaocraft = isMiaocraftCollection(collection)
-  if (filter !== 'tag' && !isMiaocraft) return undefined
+  if (!isMiaocraftCollection(props.thread.collection)) return undefined
   if (filter === 'loader') {
     const isMod = normalizeLabel(props.thread.category) === modCategory
     const knownLoader = modLoaders.some(loader => normalizeLabel(loader) === normalizeLabel(value))
     if (!isMod || !knownLoader) return undefined
   }
   const params = new URLSearchParams()
-  if (isMiaocraft && collection) params.set('collection', collection)
   params.set(filter, value)
   return withBase(props.boardPath) + '?' + params.toString()
 }

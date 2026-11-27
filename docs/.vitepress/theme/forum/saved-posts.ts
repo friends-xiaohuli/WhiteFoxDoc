@@ -1,7 +1,6 @@
 export const savedPostsKey = 'whitefox.forum.saved.v2'
 const legacyKeys = ['whitefox.forum.saved', 'whitefox.forum.following']
 const movedPostPaths = new Map([
-  ['/posts/adastra', '/posts/Miaocraft/adastra'],
   ['/posts/sctz-ywsj', '/posts/Miaocraft/sctz-ywsj'],
 ])
 

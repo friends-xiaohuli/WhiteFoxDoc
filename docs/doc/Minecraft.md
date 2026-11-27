@@ -54,7 +54,7 @@ title: "Minecraft!"
 
 ### 只要听话就不会死
 
-[查看「只要听话就不会死」](/posts/Miaocraft/sctz-ywsj)。
+[查看帖子](/posts/Miaocraft/sctz-ywsj)
 
 ## 模组汉化
 
