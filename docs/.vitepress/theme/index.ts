@@ -8,13 +8,14 @@ import Confetti from "./components/Confetti.vue";
 /* 样式 */
 import "./theme-chalk/tk-doc-h1-gradient.css";
 import "./theme-chalk/tk-nav-blur.css";
+import { registerForum } from './forum'
 
 //git页面更新
 import { NolebaseGitChangelogPlugin } from '@nolebase/vitepress-plugin-git-changelog/client';
 import '@nolebase/vitepress-plugin-git-changelog/client/style.css'
 
 //页脚等
-import { h, onMounted } from 'vue'
+import { h, onMounted, watch } from 'vue'
 import { Footer } from '@theojs/lumen'
 import { Footer_Data } from './data/footerData'
 
@@ -74,6 +75,7 @@ export default {
     })
   },
   enhanceApp({ app, router, siteData, }) {
+    registerForum(app)
     app.component("Confetti", Confetti); //开屏碎花
     app.use(NolebaseGitChangelogPlugin); //页面更新历史
     if (inBrowser) {
@@ -84,15 +86,8 @@ export default {
         NProgress.start() // 开始进度条
       }
       router.onAfterRouteChanged = () => {
-         NProgress.done() // 停止进度条
+        NProgress.done() // 停止进度条
       }
-      
-      //Vercount 浏览量统计
-      // 网站访问量统计，路由加载完成，在加载页面组件后（在更新页面组件之前）调用。
-      router.onAfterPageLoad = (to: string) => {
-        useVisitData()
-      }
-      
     }
     app.component('update', update)//标题下添加时间
     app.component('ArticleMetadata', ArticleMetadata)//字数及阅读时间 
@@ -132,7 +127,12 @@ export default {
       })
     })
     const route = useRoute()
-    imageViewer(route)
+    // 页面渲染后再统计；同一页面的锚点或筛选变动不重新计数。
+    onMounted(useVisitData)
+    watch(() => route.data.relativePath, useVisitData, { flush: 'post' })
+    imageViewer(route, undefined, {
+      transition: !inBrowser || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    })
 
     // //[live2d-widget] https://github.com/stevenjoezhang/live2d-widget
     // // 1. 强制提升看板娘的图层层级（防遮挡核心代码）

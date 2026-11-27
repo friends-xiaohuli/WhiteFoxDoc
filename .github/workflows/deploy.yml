@@ -45,6 +45,10 @@ jobs:
         uses: actions/configure-pages@v4
       - name: Install dependencies
         run: pnpm install # 或 pnpm install / yarn install / bun install
+      # Retain the checked-in snapshot if the GitHub Releases API is unavailable.
+      - name: Refresh forum releases
+        continue-on-error: true
+        run: pnpm docs:sync-releases
       - name: Build with VitePress
         run: pnpm docs:build # 或 pnpm docs:build / yarn docs:build / bun run docs:build
       - name: Upload artifact

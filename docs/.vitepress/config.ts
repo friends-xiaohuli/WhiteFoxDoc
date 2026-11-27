@@ -1,5 +1,6 @@
 // .vitepress/config.mts
 import { defineConfig } from "vitepress";
+import { addForumRevision } from "./theme/forum/revision";
 
 import { 
   GitChangelog, 
@@ -8,8 +9,8 @@ import {
 
 // VitePress 配置
 export default defineConfig({
+  transformPageData: addForumRevision,
   head: [
-    ['script',{defer: '',async: '',src: 'https://cn.vercount.one/js'}],
     ['link',{rel:'icon',href:'/assets/logo/logo.png'}],
     [
       'script',
@@ -64,11 +65,13 @@ export default defineConfig({
     logo: "/assets/logo/logo.png", // 页面上显示的logo
 
     nav: [
-      { text: 'Home', link: '/' },
-      { text: 'Start', link: '/doc/start' }
+      { text: '主页', link: '/' },
+      { text: '文档', link: '/doc/start', activeMatch: '^/doc(?:/|$)' },
+      { text: '帖子', link: '/posts/', activeMatch: '^/posts(?:/|$)' }
     ],
 
-    sidebar: [
+    sidebar: {
+      '/doc/': [
         {
           text: '喵！！！',
           items: [
@@ -96,13 +99,8 @@ export default defineConfig({
             { text: '关于我们', link: '/doc/about/about' },
           ]
         },
-        {
-          text: '分发',
-          items: [
-            { text: '【服务器】蔚蓝天际线', link: '/doc/promotions/adastra' },
-          ]
-        }
       ],
+    },
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/friends-xiaohuli' }
@@ -155,7 +153,9 @@ export default defineConfig({
     config: (md) => {
       md.renderer.rules.heading_close = (tokens, idx, options, env, slf) => {
         let htmlResult = slf.renderToken(tokens, idx, options);
-        if (tokens[idx].tag === 'h1') htmlResult += `<ArticleMetadata />`;
+        if (tokens[idx].tag === 'h1' && env.frontmatter?.layout !== 'ForumLayout') {
+          htmlResult += '<ArticleMetadata />';
+        }
         return htmlResult;
       }
     }

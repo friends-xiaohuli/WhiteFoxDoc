@@ -1,0 +1,640 @@
+{
+  "friends-xiaohuli/chunkcollection": [
+    {
+      "version": "20260305-qkcs.0.1",
+      "name": "20260305-qkcs.0.1",
+      "published": "2026-03-04",
+      "channel": "Release",
+      "href": "https://github.com/friends-xiaohuli/ChunkCollection/releases/tag/20260305-qkcs.0.1",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "【每个区块都有一个药水效果】Random Chunk Effects 0.1\n\n测试游戏版本：1.21.11",
+      "files": [
+        {
+          "name": "Random.Chunk.Effects-1.21.11-0.1.zip",
+          "href": "https://github.com/friends-xiaohuli/ChunkCollection/releases/download/20260305-qkcs.0.1/Random.Chunk.Effects-1.21.11-0.1.zip",
+          "size": 27619,
+          "downloads": 4
+        }
+      ]
+    }
+  ],
+  "friends-xiaohuli/sctz_ywsj": [
+    {
+      "version": "V0.45.2.1-1.21.4",
+      "name": "V0.45.2.1-1.21.4",
+      "published": "2025-06-24",
+      "channel": "Beta",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.45.2.1-1.21.4",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.45.2.1-1.21.4**\n\n此次更新请使用游戏版本1.21.4游玩！\n\n# 更新日志\n\n1.重构了事件发布和判断流程\n2.修改了部分事件的判定逻辑\n3.增加了 强制跳过该事件 /trigger Force_skip 当且仅当玩家剩余分数低于3分后可使用\n4.增加投票跳过该事件 /trigger Agree_skip同意跳过 /trigger  Refuse_skip 拒绝跳过 。所有玩家同意后才能跳过该事件，任意玩家投出拒绝后将被锁定\n5.增加了暂停和恢复游戏 /trigger stop /trigger recover 。由于游戏时间过场，中间暂停可以去上个厕所（）\n6.修复了部分前版本遗留的bug\n7.对所有的事件进行排序分类，事件难度现在分为4级“简单”“普通”“困难”“极限”\n8.增加了游戏开头的准备阶段的事件，准备阶段不会触发任何事假\n\n### 后续更新计划\n\n1.准备阶段文本化\n2.按照时间或者阶段性成就来触发随机词条的难度\n3.钻石可提交更多自定义限制，如有任意玩家低于5分不可使用，玩家最大补充次数10次等\n4.投屏阶段更快速的跟票\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29\n\n**Full Changelog**: https://github.com/friends-xiaohuli/sctz_ywsj/compare/V0.43-alpha.20...V0.45.2.1-1.21.4",
+      "files": [
+        {
+          "name": "sctz_ywsj_1.21.4-V0.45.2.1.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.45.2.1-1.21.4/sctz_ywsj_1.21.4-V0.45.2.1.zip",
+          "size": 437978,
+          "downloads": 64
+        }
+      ]
+    },
+    {
+      "version": "V0.43-alpha.20",
+      "name": "V0.43-alpha.20",
+      "published": "2024-07-15",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.43-alpha.20",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.43-alpha.20**\n\n\n# 更新日志\n\n1.修复了钻石冷却统计，个人分开计算\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.43-alpha.20.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.43-alpha.20/sctz_ywsj-V0.43-alpha.20.zip",
+          "size": 405060,
+          "downloads": 45
+        }
+      ]
+    },
+    {
+      "version": "V0.43-alpha.18",
+      "name": "V0.43-alpha.18",
+      "published": "2024-06-12",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.43-alpha.18",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.43-alpha.18**\n\n\n# 更新日志\n\n***版本V0.43-alpha.17存在运行错误，无法触发事件，已于V0.43-alpha.18修复此问题。**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.43-alpha.18.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.43-alpha.18/sctz_ywsj-V0.43-alpha.18.zip",
+          "size": 405041,
+          "downloads": 6
+        }
+      ]
+    },
+    {
+      "version": "V0.43-alpha.17",
+      "name": "V0.43-alpha.17",
+      "published": "2024-05-08",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.43-alpha.17",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.43-alpha.17**\n\n\n# 更新日志\n\n1. 修改了包体名称（命名空间未变）\n2. 增加实况项\n3. 修改了部分描述\n4. 重置了随机种子\n5. icon更新\n6. 1.20.5版本代号修复\n7. 增加了钻石可提交并保持默认开启的状态\n8. 更新了1.20.5的禁止跳跃\n9. 更新了钻石可提交模式，默认开启，冷却60秒，需要合成\n10. 新增可提交道具合成\n11. 适配1.20.5-1.20.6（烟花、部分进度触发器）\n12. 新增了唯一模式，事件将不会重复（直到完成所有事件后重置轮数）\n13. 更换图源\n\n*1.20.5初步测试通过，因此此数据包版本要求游戏版本为1.20.5~1.20.6\n\n**目前事件数量169个**\n\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.43-alpha.17.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.43-alpha.17/sctz_ywsj-V0.43-alpha.17.zip",
+          "size": 526703,
+          "downloads": 13
+        }
+      ]
+    },
+    {
+      "version": "V0.41-alpha.6",
+      "name": "V0.41-alpha.6",
+      "published": "2024-03-01",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.41-alpha.6",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.41-alpha.6**\n\n\n# 更新日志\n\n1. 新增自定义任务时长（默认依然是30秒）\n2. 修改了任务间隔和任务触发方式\n3. 更改设置图片样式\n4. 修改随机时间通过概率为5%\n\n*1.20.5不通过预告（改了很多结构），因此此数据包版本要求游戏版本为1.20.2~1.20.4\n\n**目前事件数量169个**\n\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.41-alpha.6.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.41-alpha.6/sctz_ywsj-V0.41-alpha.6.zip",
+          "size": 386923,
+          "downloads": 18
+        }
+      ]
+    },
+    {
+      "version": "V0.40-beta.22",
+      "name": "V0.40-beta.22",
+      "published": "2024-01-16",
+      "channel": "Beta",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.40-beta.22",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.40-beta.22**\n\n\n# 更新日志\n\n1. 再次缩短了判定时间\n2. 增加了初始的基础装备\n3. 更新了icon\n4. 优化了结束的时间显示为时分秒\n5. 优化了显示术语（包括聊天栏、标题栏）\n6. 更新了本轮设置，现在只显示开启的项目，未启用的设置将不会显示\n\n*1.20.4测试通过，此数据包版本要求游戏版本至少为1.20.2\n\n**目前事件数量169个**\n\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.40-beta.22.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.40-beta.22/sctz_ywsj-V0.40-beta.22.zip",
+          "size": 385079,
+          "downloads": 20
+        }
+      ]
+    },
+    {
+      "version": "V0.40-alpha.15",
+      "name": "V0.40-alpha.15",
+      "published": "2023-12-10",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.40-alpha.15",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.40-alpha.15**\n\n\n# 更新日志\n\n1. 新增13个事件\n2. 修改了水域判断被阻挡\n3. 修改了数据包图片\n4. 修改了随机数生成\n5. 增加获取书本不需要权限\n6. 更改#89事件为站在橡木木板上\n7. 新随机加盐\n8. 更新了包版本号26（1.20.4）\n9. 更改了初始化的提示文本\n10. 修复了因为重载而导致的事件高度重复的问题\n11. 修改了部分提示，弱化了提示遮挡屏幕\n\n\n*1.20.4测试通过，且由于更换了随机策略，此数据包版本要求游戏版本至少为1.20.2\n\n**目前事件数量169个**\n\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.40-alpha.15.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.40-alpha.15/sctz_ywsj-V0.40-alpha.15.zip",
+          "size": 403322,
+          "downloads": 17
+        }
+      ]
+    },
+    {
+      "version": "V0.36-beta.19",
+      "name": "V0.36-beta.19",
+      "published": "2023-11-19",
+      "channel": "Beta",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.36-beta.19",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.36-beta.19**\n\n\n# 更新日志\n\n1. 优化边界为完整方块\n2. 修改计分板冲突\n3. 交互事件修改，现在可以正常触发了\n4. 修改结束判定间隔\n5. 完成事件展示判定修改\n6. 设置书增加查看当前设置\n7. 增加中心点xyz记录\n8. 展示事件点优化，防止玩家过多导致的频闪\n9. 优化中心判定\n10. 修复其他已知bug\n\n*后续考虑重做start\n\n**目前事件数量155个**\n\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.36-beta.19.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.36-beta.19/sctz_ywsj-V0.36-beta.19.zip",
+          "size": 265562,
+          "downloads": 25
+        }
+      ]
+    },
+    {
+      "version": "V0.34-beta.12",
+      "name": "V0.34-beta.12",
+      "published": "2023-11-08",
+      "channel": "Beta",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.34-beta.12",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.34-beta.12**\n\n# 更新日志\n\n1. 旁观者不会算在初始化阶段\n2. 修改拾取事件的描述\n3. 增加事件间隔无冷却模式（缩短间隔）\n4. 增加边界范围的设置\n5. 增加初始化分配位置水域判定\n6. 细分基础设置和玩法设置\n7. 增加脱离卡死，防止传送到奇奇怪怪的地方\n8. 调整触发优先级，防止事件触发异常\n\n\n**目前事件数量155个**\n\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.34-beta.12.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.34-beta.12/sctz_ywsj-V0.34-beta.12.zip",
+          "size": 264127,
+          "downloads": 12
+        }
+      ]
+    },
+    {
+      "version": "V0.32-beta.23",
+      "name": "V0.32-beta.23",
+      "published": "2023-10-21",
+      "channel": "Beta",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.32-beta.23",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.32-beta.23**\n\n# 更新日志\n\n1. 增加完成任务反馈提示音和粒子效果\n2. redeme更新\n3. 更改模式描述文本\n4. 修改描述冗余\n5. 初始化文字增加\n6. 成就注释防止干扰\n7. 修改pack文件\n8. 修改事件结束的内容描述\n9. 增加20个事件\n10. 优化了独占模式的事件判定模式，不再会出现事件重复或多次完成\n11. 优化了剩余人数汇报\n\n\n\n**目前事件数量155个**\n\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.32-beta.23.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.32-beta.23/sctz_ywsj-V0.32-beta.23.zip",
+          "size": 256257,
+          "downloads": 5
+        }
+      ]
+    },
+    {
+      "version": "V0.32-alpha.40",
+      "name": "V0.32-alpha.40",
+      "published": "2023-10-01",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.32-alpha.40",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.32-alpha.40**\n\n# 更新日志\n\n1. 修复开始初始化清除效果\n2. 新增全局夜视效果\n3. 增加全新的独占模式：仅有一人能抢占完成事件\n4. 重写了书本设置，再也不用多次打开书啦！\n5. 由于随机生成变动，1.20.2以下需要调整随机方式来保证随机可执行（暂未实装）\n\n**目前事件数量136个**\n\n***当前版本增加独占模式！**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.32-alpha.40.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.32-alpha.40/sctz_ywsj-V0.32-alpha.40.zip",
+          "size": 231623,
+          "downloads": 4
+        }
+      ]
+    },
+    {
+      "version": "V0.31-beta.13",
+      "name": "V0.31-beta.13",
+      "published": "2023-09-22",
+      "channel": "Beta",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.31-beta.13",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.31-beta.13**\n\n# 更新日志\n\n1. 新增计分板类型事件格式，新增22个事件\n2. fix#28号事件\n3. 更改重置经验方式\n4. 修复#114-125事件判定问题\n5. 优化事件触发判定时间，快速定位到事假触发判定\n6. 降低判定延迟，优化判定\n7. 暂时缩短事件间隔时间\n8. 包体版本号更新\n\n**目前事件数量136个**\n\n***1.20.2测试通过**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.31-beta.13.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.31-beta.13/sctz_ywsj-V0.31-beta.13.zip",
+          "size": 226931,
+          "downloads": 8
+        }
+      ]
+    },
+    {
+      "version": "V0.30-alpha.30",
+      "name": "V0.30-alpha.30",
+      "published": "2023-08-25",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.30-alpha.30",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.30-alpha.30**\n\n# 更新日志\n\n1. 增加游戏初始化清除经验\n2. 事件新增到114\n3. 修改开源协议\n4. 补齐描述\n\n**目前事件数量114个**\n\n***本包仅适用于1.20.0~1.20.1，其余版本部分文件需要调整！请等待后续适配！**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.30-alpha.30.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.30-alpha.30/sctz_ywsj-V0.30-alpha.30.zip",
+          "size": 201173,
+          "downloads": 5
+        }
+      ]
+    },
+    {
+      "version": "V0.30-alpha.8",
+      "name": "V0.30-alpha.8",
+      "published": "2023-08-20",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.30-alpha.8",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.30-alpha.8**\n\n# 更新日志\n\n1. 事件文件已完全合并，冗余文件删除，用以减小包体大小\n2. 新增debug模式，正常游戏无影响，仅测试调用\n3. 新增位于事件结束副标题的事件编号，方便后续反馈与自校验\n4. 更新部分判定描述，调整设置锁定\n5. 修复设置活动仅在游戏开始下\n6. #14判定修复，#3、#30事件描述匹配\n\n\n\n**目前事件数量91个**\n\n***本包仅适用于1.20.0~1.20.1，其余版本部分文件需要调整！请等待后续适配！**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.30-alpha.8.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.30-alpha.8/sctz_ywsj-V0.30-alpha.8.zip",
+          "size": 170618,
+          "downloads": 5
+        }
+      ]
+    },
+    {
+      "version": "V0.25-alpha.11",
+      "name": "V0.25-alpha.11",
+      "published": "2023-08-06",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.25-alpha.11",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.25-alpha.11**\n\n# 更新日志\n\n1.去除部分干扰事件设置\n2.新增全体发光设置\n3.设置书重构\n4.新增11个事件\n5.优化加载，删除冗余\n\n\n**目前事件数量91个**\n\n***如遇书本排版错位等问题，请在“语言”中打开“强制使用Unicode字体”**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.25-alpha.11.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.25-alpha.11/sctz_ywsj-V0.25-alpha.11.zip",
+          "size": 371687,
+          "downloads": 4
+        }
+      ]
+    },
+    {
+      "version": "V0.23-alpha.4",
+      "name": "V0.23-alpha.4",
+      "published": "2023-08-01",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.23-alpha.4",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.23-alpha.4**\n\n# 更新日志\n\n1.fix任务编号58/65/11/6/23/34/15/14\n2.新增20个任务（与fix23.7.31总计）\n3.修复一条命玩法死亡后循环触发\n4.新增reload后初始化部分参数\n5.设置书重新排版\n6.修改tags，替换部分原版tag\n\n*此版本经过小范围测试，如有问题请提iss\n\n\n**目前事件数量80个**\n\n***注意：该包仅适配1.20.X！旧版本请前往分支寻找**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.23-alpha.4.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.23-alpha.4/sctz_ywsj-V0.23-alpha.4.zip",
+          "size": 335820,
+          "downloads": 4
+        }
+      ]
+    },
+    {
+      "version": "V0.20-alpha.4",
+      "name": "V0.20-alpha.4",
+      "published": "2023-07-09",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.20-alpha.4",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.20-alpha.4**\n\n# 更新日志\n\n1.更新包版本号为15\n2.修复所有事件以兼容1.20.X\n3.取出了部分异常事件\n4.保留分支1.19.X，更新待定\n\n\n**目前事件数量60个**\n\n***注意：该包仅适配1.20.X！旧版本请前往分支寻找**\n\n|  数据包版本   |  支持的游戏版本  |\n|  :----: |:----:|\n| V0.10~0.16  | 1.19.X |\n| V0.20~  | 1.20.X |\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.20-alpha.4.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.20-alpha.4/sctz_ywsj-V0.20-alpha.4.zip",
+          "size": 265286,
+          "downloads": 9
+        }
+      ]
+    },
+    {
+      "version": "V0.16-alpha.9",
+      "name": "V0.16-alpha.9",
+      "published": "2023-07-07",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.16-alpha.9",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.16-alpha.9**\n\n# 更新日志\n\n1.初始化新增设置天气晴朗\n2.修复非游戏中玩家显示分数\n3.修改任务事件34的文本描述\n4.修复事件编号28的判定问题\n5.修复事件点为0的结束方式\n6.更新事件50+10=60\n7.设置开始游戏时间默认白天（day）\n8.修改事件编号48的命名规则\n\n\n**目前事件数量60个**\n\n***注意：1.20.1实测数据包失效！请等待适配**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.16-alpha.9.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.16-alpha.9/sctz_ywsj-V0.16-alpha.9.zip",
+          "size": 264138,
+          "downloads": 10
+        }
+      ]
+    },
+    {
+      "version": "V0.15-alpha.7",
+      "name": "V0.15-alpha.7",
+      "published": "2023-06-07",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.15-alpha.7",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.15-alpha.7**\n\n# 更新日志\n\n1. 出生点保护修正\n2. 再次扩大边界到2000格\n3. 修复部分事件描述错乱、显示错误\n4. 增加重载显示版本号\n5. 修改tellraw的空行数\n\n\n**目前事件数量50个**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.15-alpha.7.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.15-alpha.7/sctz_ywsj-V0.15-alpha.7.zip",
+          "size": 230531,
+          "downloads": 1
+        }
+      ]
+    },
+    {
+      "version": "V0.15-alpha.4",
+      "name": "V0.15-alpha.4",
+      "published": "2023-05-12",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.15-alpha.4",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.15-alpha.4**\n\n# 更新日志\n\n1. 增加了出生点保护\n2. 增加了10+事件\n\n\n**目前事件数量50个**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.15-alpha.4.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.15-alpha.4/sctz_ywsj-V0.15-alpha.4.zip",
+          "size": 230497,
+          "downloads": 1
+        }
+      ]
+    },
+    {
+      "version": "V0.14-alpha.2",
+      "name": "V0.14-alpha.2",
+      "published": "2023-04-14",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.14-alpha.2",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.14-alpha.2**\n\n# 更新日志\n\n1. 修复了平局判断的总分统计项\n\n\n**目前事件数量36个**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.14-alpha.2.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.14-alpha.2/sctz_ywsj-V0.14-alpha.2.zip",
+          "size": 186527,
+          "downloads": 7
+        }
+      ]
+    },
+    {
+      "version": "V0.13-alpha.1",
+      "name": "V0.13-alpha.1",
+      "published": "2023-03-30",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.13-alpha.1",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.13-alpha.1**\n\n# 更新日志\n\n1. 合并了分支版本，从新版本开始更新\n\n\n**目前事件数量36个**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.13-alpha.1.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.13-alpha.1/sctz_ywsj-V0.13-alpha.1.zip",
+          "size": 186325,
+          "downloads": 6
+        }
+      ]
+    },
+    {
+      "version": "V0.12-alpha.2",
+      "name": "V0.12-alpha.2",
+      "published": "2023-03-11",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.12-alpha.2",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.12-alpha.2**\n\n# 更新日志\n\n1. 紧急调整初始化载入数据包强制旁观者模式\n\n\n**目前事件数量36个**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.12-alpha.2.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.12-alpha.2/sctz_ywsj-V0.12-alpha.2.zip",
+          "size": 184731,
+          "downloads": 2
+        }
+      ]
+    },
+    {
+      "version": "V0.12-alpha.1",
+      "name": "V0.12-alpha.1",
+      "published": "2023-03-04",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.12-alpha.1",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.12-alpha.1**\n\n# 更新日志\n\n1. 重构大部分判定，包括人数统计，游玩选择\n2. 增加游戏开始后意外退出，游戏开启后新进入，游戏结束平局，失败后旁观等判定\n3. 修改部分事件描述，增加对话框任务展示，以防止快捷栏任务失效或被遮挡\n4. 边界大小扩大为1000格\n5. 修复部分其他已知问题\n\n**目前事件数量36个**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.12-alpha.1.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.12-alpha.1/sctz_ywsj-V0.12-alpha.1.zip",
+          "size": 185195,
+          "downloads": 8
+        }
+      ]
+    },
+    {
+      "version": "V0.10-alpha.4",
+      "name": "V0.10-alpha.4",
+      "published": "2023-02-04",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.10-alpha.4",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.10-alpha.4**\n\n# 更新日志\n\n1. 修复事件点扣完结束判定提示刷屏\n2. 修复旁观者模式的玩家仍参与扣分\n3. 修复随机事件初始化不执行\n4. 修复了很多已知bug\n\n**目前事件数量30个**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.10-alpha.4.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.10-alpha.4/sctz_ywsj-V0.10-alpha.4.zip",
+          "size": 136209,
+          "downloads": 6
+        }
+      ]
+    },
+    {
+      "version": "V0.10-alpha.2",
+      "name": "V0.10-alpha.2",
+      "published": "2023-02-04",
+      "channel": "Alpha",
+      "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/tag/V0.10-alpha.2",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "**语义化版本：V0.10-alpha.2**\n\n# 更新日志\n\n此版本为第一个预览版本，逻辑已基本完成，正在进行测试修改\n\n**目前事件数量30个**\n\n\n## 其他下载地址\n\n[蓝奏云下载](https://wwmq.lanzouy.com/b022a3uad)\n密码:4z29",
+      "files": [
+        {
+          "name": "sctz_ywsj-V0.10-alpha.2.zip",
+          "href": "https://github.com/friends-xiaohuli/sctz_ywsj/releases/download/V0.10-alpha.2/sctz_ywsj-V0.10-alpha.2.zip",
+          "size": 136263,
+          "downloads": 6
+        }
+      ]
+    }
+  ],
+  "friends-xiaohuli/xx-when-damaged": [
+    {
+      "version": "20251011",
+      "name": "RMM借库发包",
+      "published": "2025-10-11",
+      "channel": "Release",
+      "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/tag/20251011",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "# Random Munch Monsters\n\n吃东西就会随机生成生物\n\n数据包仅1.21.8可用。\n\n由于数据包结构问题，仅支持**原版食物**以及**原版生物**生成。\n\n- 原版食物：共计41个（不包含 **水瓶、药水瓶、蛋糕、不祥之瓶、奶瓶**）\n- 原版生物：共计86个（包含 **盔甲架** 等）\n\n由于注册策略食物可能无法自行添加更多，生物可尝试新增或修改。",
+      "files": [
+        {
+          "name": "Random-Munch-Monsters_1.21.8-v0.2.zip",
+          "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/download/20251011/Random-Munch-Monsters_1.21.8-v0.2.zip",
+          "size": 22808,
+          "downloads": 9
+        }
+      ]
+    },
+    {
+      "version": "20251010",
+      "name": "20251010",
+      "published": "2025-10-10",
+      "channel": "Release",
+      "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/tag/20251010",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "# 当受到伤害系列\n\n显示的“游戏版本”为测试游戏版本，向上下兼容性未知。\n\n| 编号 | 玩法 | 文件夹名字 | 游戏版本 |\n| :----: | :----:| :----: | :----: |\n|4  | [受到伤害才扩大边界]| sdshbjkd | 1.21.8 |\n\n**Full Changelog**: https://github.com/friends-xiaohuli/XX-when-damaged/compare/20250829...20251010",
+      "files": [
+        {
+          "name": "Expand-boundaries-when-damaged_1.21.8-v0.2.zip",
+          "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/download/20251010/Expand-boundaries-when-damaged_1.21.8-v0.2.zip",
+          "size": 19576,
+          "downloads": 85
+        }
+      ]
+    },
+    {
+      "version": "20250829",
+      "name": "1.21.8测试发包",
+      "published": "2025-08-29",
+      "channel": "Release",
+      "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/tag/20250829",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "# 当受到伤害系列\n\n显示的“游戏版本”为测试游戏版本，向上下兼容性未知。\n\n| 编号 | 玩法 | 文件夹名字 | 游戏版本 |\n| :----: | :----:| :----: | :----: |\n|1  | [受伤生物数量翻倍]| sdshswfb | 1.21-1.21.9 |\n|2  | [受到伤害就随机传送]| sdshsjcs | 1.21.8 |\n|3  | [受到伤害就删物品]| sdshswp | 1.21.8 |\n\n**Full Changelog**: https://github.com/friends-xiaohuli/XX-when-damaged/compare/V1.21_1.0...20250829",
+      "files": [
+        {
+          "name": "Biological-doubling-when-damaged_1.21-1.21.8_v0.2.zip",
+          "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/download/20250829/Biological-doubling-when-damaged_1.21-1.21.8_v0.2.zip",
+          "size": 20240,
+          "downloads": 18
+        },
+        {
+          "name": "Delete-items-when-damaged_1.21.8-v0.2.zip",
+          "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/download/20250829/Delete-items-when-damaged_1.21.8-v0.2.zip",
+          "size": 20903,
+          "downloads": 18
+        },
+        {
+          "name": "Randomly-teleport-when-damaged_1.21.8-v0.1.zip",
+          "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/download/20250829/Randomly-teleport-when-damaged_1.21.8-v0.1.zip",
+          "size": 19118,
+          "downloads": 16
+        }
+      ]
+    },
+    {
+      "version": "V1.21_1.0",
+      "name": "Biological-doubling-when-damaged_1.21_v0.1",
+      "published": "2024-07-28",
+      "channel": "Release",
+      "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/tag/V1.21_1.0",
+      "author": {
+        "name": "friends-xiaohuli",
+        "href": "https://github.com/friends-xiaohuli"
+      },
+      "notes": "没有找到更好的复制方法，暂时就先这样吧，如果有条件可以寻找其他代替或者使用优化插件。\n\n数据包仅1.21可用。由于复制方法差异，仅原版生物，模组生物无效。\n\n感谢游玩。\n\n**bilibili：[@霜澪是只白狐ya](https://www.bilibili.com/video/BV1ET42167zL?vd_source=c41d4e3f0d8b440513a23f81678e0eeb)**",
+      "files": [
+        {
+          "name": "Biological-doubling-when-damaged_1.21_v0.1.zip",
+          "href": "https://github.com/friends-xiaohuli/XX-when-damaged/releases/download/V1.21_1.0/Biological-doubling-when-damaged_1.21_v0.1.zip",
+          "size": 17431,
+          "downloads": 9
+        }
+      ]
+    }
+  ]
+}

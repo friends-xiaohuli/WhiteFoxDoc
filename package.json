@@ -2,6 +2,7 @@
   "type": "module",
   "scripts": {
     "docs:dev": "vitepress dev docs",
+    "docs:sync-releases": "node docs/.vitepress/theme/forum/sync-github-releases.mjs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs"
   },
@@ -15,6 +16,8 @@
     "@shikijs/vitepress-twoslash": "^3.12.0",
     "@theojs/lumen": "^6.4.4",
     "canvas-confetti": "^1.9.3",
+    "gray-matter": "4.0.3",
+    "markdown-it": "14.1.0",
     "markdown-it-mathjax3": "^4.3.2",
     "markdown-it-task-lists": "^2.1.1",
     "mermaid": "^11.10.1",
