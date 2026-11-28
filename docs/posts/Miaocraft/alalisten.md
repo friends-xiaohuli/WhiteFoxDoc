@@ -15,25 +15,18 @@ forum:
   game: Minecraft Java 版
   gameVersions: ['26.3']
   loaders: [NeoForge]
-  environments: [客户端, 服务端]
+  environments: { 客户端: 需装, 服务端: 需装 }
   tags: [机制, 小游戏, ALAlisten]
   authors:
     - name: 霜澪是只白狐ya
       role: 作者
       href: https://github.com/friends-xiaohuli
-  primaryAction:
-    label: 开局指南
-    href: '#开一局'
+  disclosures: [衍生内容]
   links:
     - label: 原版数据包介绍
       href: /posts/Miaocraft/sctz-ywsj
-  info:
-    - label: 开发状态
-      value: 开发版本
-    - label: 队伍数量
-      value: 1–4 队
-    - label: 模组 ID
-      value: alalisten
+    - label: 开局指南
+      href: '#开一局'
   gallery:
     - src: https://iili.io/ofPBMfn.png
       alt: 对局画面中的任务栏与限制扣分弹窗
@@ -109,6 +102,8 @@ forum:
 玩法改编自[《只要听话就不会死！》](https://www.mcmod.cn/class/9254.html)。
 
 ## 开一局
+
+模组 ID：`alalisten`。
 
 把模组 JAR 放进游戏的 `mods` 文件夹。局域网或服务器联机时，主机和参赛玩家需要安装同一份 JAR。单人世界需允许使用指令。
 

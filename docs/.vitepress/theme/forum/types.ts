@@ -1,3 +1,10 @@
+import type { disclosureTags, installStatuses, runtimeEnvironments } from './metadata'
+
+export type ForumEnvironment = typeof runtimeEnvironments[number]
+export type ForumInstallStatus = typeof installStatuses[number]
+export type ForumEnvironments = Record<ForumEnvironment, ForumInstallStatus>
+export type ForumDisclosure = typeof disclosureTags[number]
+
 export interface ForumLink {
   label: string
   href: string
@@ -60,12 +67,6 @@ export interface ForumReleaseView {
   changelog: (Omit<ForumChange, 'notes'> & { notesHtml: string })[]
 }
 
-export interface ForumInfoItem {
-  label: string
-  value: string
-  href?: string
-}
-
 export interface ForumStats {
   downloads?: number
   followers?: number
@@ -83,17 +84,17 @@ export interface ForumThreadDetails {
   game?: string
   gameVersions?: string[]
   loaders?: string[]
-  environments?: string[]
+  environments?: ForumEnvironments
   authors?: ForumAuthor[]
   license?: { name: string; href?: string }
+  disclosures?: ForumDisclosure[]
+  githubSource?: string
   links?: ForumLink[]
-  primaryAction?: ForumLink
   gallery?: ForumImage[]
   changelog?: ForumChange[]
   releases?: ForumRelease[]
   githubReleases?: string
   githubReleaseAssetPrefix?: string
-  info?: ForumInfoItem[]
   stats?: ForumStats
 }
 

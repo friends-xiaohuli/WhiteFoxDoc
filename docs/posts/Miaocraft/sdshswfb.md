@@ -9,6 +9,7 @@ forum:
   category: 数据包
   collection: Miaocraft
   game: Minecraft Java 版
+  environments: { 客户端: 无效, 服务端: 需装 }
   published: '2024-07-28'
   updated: '2025-08-29'
   summary: 原版生物受伤时复制，生效范围限制在玩家附近已加载的区块。
@@ -44,16 +45,12 @@ forum:
       notes: >-
         共享发布 `20250829` 中，本包对应生物翻倍 v0.2。附件文件名标明 1.21–1.21.8；该发布说明对本数据包列出的测试范围为
         1.21–1.21.9。
+  githubSource: https://github.com/friends-xiaohuli/XX-when-damaged/tree/main/sdshswfb
   links:
-    - label: 本数据包的 GitHub 源码
-      href: 'https://github.com/friends-xiaohuli/XX-when-damaged/tree/main/sdshswfb'
     - label: 实况视频
       href: 'https://www.bilibili.com/video/BV1F8v1eCEmZ/'
     - label: 当受到伤害系列总览
       href: /doc/Minecraft#当受到伤害系列
-  info:
-    - label: 命名空间
-      value: hd
 ---
 
 # 受伤生物数量翻倍
@@ -67,6 +64,8 @@ forum:
 生物密集时复制可能带来性能压力。
 
 ## 安装
+
+数据包命名空间：`hd`。
 
 适用于 Minecraft Java 版。将下载的 ZIP 放入对应存档的 `datapacks` 文件夹，再进入存档或用 `/reload` 重新加载。详细步骤见[如何安装数据包](/doc/help/mcfun#如何安装数据包)。
 

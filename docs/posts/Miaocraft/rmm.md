@@ -9,6 +9,7 @@ forum:
   category: 数据包
   collection: Miaocraft
   game: Minecraft Java 版
+  environments: { 客户端: 无效, 服务端: 需装 }
   published: '2025-10-11'
   summary: 吃掉原版食物时随机生成一种原版生物。
   gameVersions:
@@ -37,14 +38,10 @@ forum:
       name: Random Munch Monsters v0.2
       gameVersions:
         - 1.21.8
+  githubSource: https://github.com/friends-xiaohuli/XX-when-damaged/tree/main/rmm
   links:
-    - label: 本数据包的 GitHub 源码
-      href: 'https://github.com/friends-xiaohuli/XX-when-damaged/tree/main/rmm'
     - label: 灵感来源
       href: 'https://www.bilibili.com/video/BV1wv4JzLEDz'
-  info:
-    - label: 命名空间
-      value: rmm
 ---
 
 # 吃东西就会随机生成生物
@@ -61,5 +58,7 @@ forum:
 ![吃东西就会随机生成生物的游戏截图](/assets/miaocraft/rmm01.png)
 
 ## 安装
+
+数据包命名空间：`rmm`。
 
 适用于 Minecraft Java 版。将下载的 ZIP 放入对应存档的 `datapacks` 文件夹，再进入存档或用 `/reload` 重新加载。详细步骤见[如何安装数据包](/doc/help/mcfun#如何安装数据包)。

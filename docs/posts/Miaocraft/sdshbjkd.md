@@ -9,6 +9,7 @@ forum:
   category: 数据包
   collection: Miaocraft
   game: Minecraft Java 版
+  environments: { 客户端: 无效, 服务端: 需装 }
   published: '2025-10-10'
   summary: 靠受伤扩大世界边界。加载时自动初始化，重载不会重置进度。
   gameVersions:
@@ -32,16 +33,12 @@ forum:
       gameVersions:
         - 1.21.8
       notes: 此发布仅包含扩大边界 v0.2，测试游戏版本为 1.21.8。
+  githubSource: https://github.com/friends-xiaohuli/XX-when-damaged/tree/main/sdshbjkd
   links:
-    - label: 本数据包的 GitHub 源码
-      href: 'https://github.com/friends-xiaohuli/XX-when-damaged/tree/main/sdshbjkd'
     - label: 灵感来源
       href: 'https://www.bilibili.com/video/BV1MoxXzLEXd'
     - label: 当受到伤害系列总览
       href: /doc/Minecraft#当受到伤害系列
-  info:
-    - label: 命名空间
-      value: hdk
 ---
 
 # 受到伤害才扩大边界
@@ -55,6 +52,8 @@ forum:
 建议使用极限模式游玩。
 
 ## 安装
+
+数据包命名空间：`hdk`。
 
 适用于 Minecraft Java 版。将下载的 ZIP 放入对应存档的 `datapacks` 文件夹，再进入存档或用 `/reload` 重新加载。详细步骤见[如何安装数据包](/doc/help/mcfun#如何安装数据包)。
 

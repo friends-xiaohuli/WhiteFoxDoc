@@ -21,7 +21,7 @@ forum:
   game: Minecraft Java 版
   gameVersions: ['1.21.8']
   loaders: [NeoForge]
-  environments: [客户端, 服务端]
+  environments: { 客户端: 可选, 服务端: 需装 }
   authors:
     - name: 作者名
       role: 作者
@@ -29,15 +29,13 @@ forum:
   license:
     name: MIT
     href: https://example.com/license
-  primaryAction:
-    label: 下载
-    href: https://example.com/download
+  disclosures: [AI 生成代码, AI 生成文本] # 可选；仅登记本项目实际适用的标签
+  githubSource: https://github.com/example/project # 仅在有公开源码时填写
   links:
-    - label: 源代码
-      href: https://example.com/source
-  info:
-    - label: 项目信息
-      value: 自定义内容
+    - label: 官方网站
+      href: https://example.com/
+    - label: 演示视频
+      href: https://example.com/video
   gallery:
     - src: /assets/logo/logo.png
       alt: 示例图片
@@ -71,11 +69,14 @@ forum:
 
 - `title`、`forum.category` 和 `forum.published` 是每篇帖子的基本字段。日期写成带引号的 `YYYY-MM-DD`，版本号也建议加引号。
 - 帖子列表只收录 `collection: Miaocraft` 的帖子，侧栏根据这些帖子生成「类别」「游戏版本」「标签」「运行环境」选项。
-- 类别为 `模组` 的帖子可用 `loaders` 登记 `Fabric`、`Forge`、`NeoForge`，对应选项出现在「模组」下。各版本的 `gameVersions` 和 `loaders` 也会收录到兼容性里。`environments` 填写 `客户端`、`服务端`，支持同时填写。
+- 类别为 `模组` 的帖子可用 `loaders` 登记 `Fabric`、`Forge`、`NeoForge`，对应选项出现在「模组」下。各版本的 `gameVersions` 和 `loaders` 也会收录到兼容性里。`environments` 可省略；填写时必须分别给 `客户端` 和 `服务端` 指定 `需装`、`可选` 或 `无效`。列表按一侧筛选时只匹配该侧需装或可选的帖子。Java 原版数据包装在世界存档中，联机玩家无需单独安装；单人存档仍由内置服务端加载。
 - Miaocraft 的主题标签按以下顺序显示：存储、地形、管理、机制、交通、经济、科技、依赖库、冒险、魔法、社交、生物、实用、食物、小游戏、阴间、优化、装备、装饰。标签选项只显示已有帖子登记的值。`tags` 中的其他词仍可用于搜索。
 - `summary`、`thumbnail`、`authors` 和 `updated` 可在列表卡片和详情中复用。`stats.downloads` 和 `stats.followers` 可以填写已有的统计值。详情页的浏览量由 Vercount 按页面统计，无需在帖子中填写。
-- `gallery` 填图库，`title`、`caption`、`published` 都可选。`releases` 同时提供版本下载表和更新日志；`changelog` 可以补充不属于某个版本的说明。两个列表的 `notes: |` 都支持 Markdown（不解析原始 HTML）。`license` 和 `info` 填详情右侧的信息卡。写在 `docs/public/assets` 下的资源使用 `/assets/...` 地址。
-- `primaryAction` 支持外链、站内路径和正文锚点。例如服务器帖可以写 `href: '#服务器地址'`。`links` 用来提供补充链接。收藏保存在当前浏览器中。帖子 Markdown 更新并重新构建后，「已收藏」会提示有更新，打开帖子即可清除提示。
+- `gallery` 填图库，`title`、`caption`、`published` 都可选。`releases` 同时提供版本下载表和更新日志；`changelog` 可以补充不属于某个版本的说明。两个列表的 `notes: |` 都支持 Markdown（不解析原始 HTML）。写在 `docs/public/assets` 下的资源使用 `/assets/...` 地址。
+- 右上角固定为「下载」「收藏」「更多」。有版本下载地址或附件时，「下载」打开本帖的版本列表；只有日志、没有下载时按钮禁用。收藏保存在当前浏览器中；帖子更新后「已收藏」会提示更新，打开即可清除提示。
+- 「更多」提供「复制帖子链接」，并在填写 `githubSource` 时显示「GitHub 源码」。它与 `githubReleases` 独立，共用仓库时应填本项目的源码子目录。`links` 则展示在「信息」下方的「关于」卡片，可放官网、视频、站内路径或正文锚点；省略或留空时不显示该卡片。
+- 「信息」仅展示可选的 `disclosures` 标签、`license`、`published` 和 `updated`。许可证未填写显示「未声明」；未单独记录更新日期时沿用发布日期。其他玩法说明写在正文。
+- `disclosures` 只显示标签，不接受说明。可选：`AI 生成内容`、`AI 生成代码`、`AI 生成资产`、`AI 生成文本`（包括翻译）、`生成式 AI 功能`、`广告推广内容`、`付费功能`、`遥测功能`、`衍生内容`、`光敏性癫痫警告`、`与外部系统交互`、`归档项目`。有具体 AI 内容类型时不重复展示「AI 生成内容」。未填写不代表项目声明不存在这些情况。
 
 ## 手写更新日志
 
@@ -112,4 +113,4 @@ forum:
 
 ### 共用仓库
 
-在共用 GitHub 仓库的帖子中添加 `githubReleaseAssetPrefix`，填写该项目附件独有的文件名前缀（区分大小写，例如 `Random-Munch-Monsters_`）。版本、下载量和收藏更新检测只使用匹配的版本与附件。一个发布同时包含多个项目时，不复用该发布的整段日志；用 `releases` 中相同标签的 `version` 配置本项目的 `name` 与 `notes`。帖子「更多」可链接到本项目的源码子目录。
+在共用 GitHub 仓库的帖子中添加 `githubReleaseAssetPrefix`，填写该项目附件独有的文件名前缀（区分大小写，例如 `Random-Munch-Monsters_`）。版本、下载量和收藏更新检测只使用匹配的版本与附件。一个发布同时包含多个项目时，不复用该发布的整段日志；用 `releases` 中相同标签的 `version` 配置本项目的 `name` 与 `notes`。

@@ -2,7 +2,7 @@
 import { useData, withBase } from 'vitepress'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useId } from 'vue'
 import { data as threads } from './threads.data'
-import { isMiaocraftCollection, normalizeLabel, resolveForumTags } from './metadata'
+import { environmentRows, isMiaocraftCollection, normalizeLabel, resolveForumTags } from './metadata'
 import { formatPostPath, readSavedPosts, savedPostsKey, writeSavedPosts } from './saved-posts'
 import type { SavedPosts } from './saved-posts'
 import {
@@ -100,7 +100,8 @@ const visiblePosts = computed(() => results.value
     const contributor = thread.authors?.find(person => person.name.trim())
     return {
       thread,
-      tags: uniqueLabels([thread.category, ...resolveForumTags(thread), ...(thread.loaders ?? []), ...(thread.environments ?? [])]),
+      tags: uniqueLabels([thread.category, ...resolveForumTags(thread), ...(thread.loaders ?? []),
+        ...environmentRows(thread.environments).map(({ side, status }) => `${side}：${status}`)]),
       contributor: contributor && { label: contributor.role?.trim() || '作者', name: contributor.name.trim() },
       initials: Array.from(thread.title.trim())[0]?.toUpperCase() || '帖',
       updated: Boolean(thread.updated && thread.updated !== thread.published),

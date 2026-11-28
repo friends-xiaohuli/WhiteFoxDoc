@@ -14,7 +14,7 @@ forum:
   thumbnail: /assets/miaocraft/sctz-ywsj.png
   game: Minecraft Java 版
   gameVersions: ['1.21.4']
-  environments: [客户端, 服务端]
+  environments: { 客户端: 无效, 服务端: 需装 }
   tags: [机制, 小游戏, 指定任务挑战, 多人挑战, 生存挑战, 任务大作战, 要做挑战, 反向不要做挑战, 生存挑战之意外事件, 多人联机]
   authors:
     - name: 霜澪是只白狐ya
@@ -24,16 +24,12 @@ forum:
     name: GNU AGPL v3.0
     href: https://www.gnu.org/licenses/agpl-3.0.txt
   githubReleases: friends-xiaohuli/sctz_ywsj
+  githubSource: https://github.com/friends-xiaohuli/sctz_ywsj
   links:
-    - label: GitHub 源码
-      href: https://github.com/friends-xiaohuli/sctz_ywsj
     - label: 提交问题
       href: https://github.com/friends-xiaohuli/sctz_ywsj/issues
     - label: MC百科
       href: https://www.mcmod.cn/class/9254.html
-  info:
-    - label: 建议人数
-      value: 3–8 人
   gallery:
     # 图集日期沿用原图链接中的上传日期。
     - src: https://s2.loli.net/2023/02/05/kNYKaoeymbsAG8O.png

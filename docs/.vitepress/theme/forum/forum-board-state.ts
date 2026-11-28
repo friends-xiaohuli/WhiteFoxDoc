@@ -1,4 +1,4 @@
-import { miaocraftTags, normalizeLabel, runtimeEnvironments } from './metadata'
+import { environmentRows, miaocraftTags, normalizeLabel, runtimeEnvironments } from './metadata'
 import { formatPostPath } from './saved-posts'
 import type { ForumThread } from './types'
 
@@ -92,6 +92,7 @@ export function writeBoardState(params: URLSearchParams, state: ForumBoardState)
 }
 
 function facetValues(thread: ForumThread, facet: ForumFacet) {
+  if (facet === 'environment') return environmentRows(thread.environments).filter(row => row.status !== '无效').map(row => row.side)
   const value = thread[facets[facet].field]
   return typeof value === 'string' ? [value] : value ?? []
 }

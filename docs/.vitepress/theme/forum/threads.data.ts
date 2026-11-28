@@ -1,5 +1,5 @@
 import { createContentLoader } from 'vitepress'
-import { resolveForumCompatibility } from './metadata'
+import { resolveForumCompatibility, validateThreadMetadata } from './metadata'
 import { getForumRevision } from './revision'
 import { getGitHubReleases } from './release-source'
 import type { ForumThread, ForumThreadDetails } from './types'
@@ -22,6 +22,7 @@ export default createContentLoader('posts/**/*.md', {
       if (frontmatter.layout !== 'ForumLayout' || !frontmatter.forum) return []
       if (src === undefined) throw new Error('Missing Markdown source for ' + url)
       const details = frontmatter.forum as ForumThreadDetails
+      validateThreadMetadata(details, url)
       if (typeof frontmatter.title !== 'string' || !frontmatter.title.trim() ||
           typeof details.category !== 'string' || !details.category.trim()) {
         throw new Error(`Missing forum title or category for ${url}.`)
@@ -57,6 +58,7 @@ export default createContentLoader('posts/**/*.md', {
         pinned: details.pinned,
         tags: details.tags,
         game: details.game,
+        environments: details.environments,
         ...resolveForumCompatibility(details),
         authors: details.authors,
         stats: details.stats,

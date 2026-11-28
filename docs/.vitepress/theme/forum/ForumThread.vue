@@ -2,7 +2,7 @@
 import { withBase } from 'vitepress'
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, useTemplateRef, watch } from 'vue'
 import { modCategory, modLoaders } from './forum-board-state'
-import { isMiaocraftCollection, normalizeLabel } from './metadata'
+import { aboutLinkKind, environmentRows, isMiaocraftCollection, normalizeLabel, resolveDisclosures } from './metadata'
 import { formatPostPath, readSavedPosts, savedPostsKey, writeSavedPosts } from './saved-posts'
 import ForumGallery from './ForumGallery.vue'
 import ForumIcon from './ForumIcon.vue'
@@ -38,9 +38,13 @@ const feedback = ref('')
 const shareUrl = ref('')
 const numberFormat = new Intl.NumberFormat('zh-CN')
 
-const primaryAction = computed(() => props.thread.primaryAction)
 const totalDownloads = computed(() => props.releaseView.githubDownloads ?? props.thread.stats?.downloads)
-const hasDownloads = computed(() => props.releaseView.releases.some(release => release.download || release.files?.length))
+const hasDownloads = computed(() => props.releaseView.releases.some(release => release.download?.href || release.files?.some(file => file.href)))
+const disclosures = computed(() => resolveDisclosures(props.thread.disclosures))
+const aboutLinks = computed(() => (props.thread.links ?? []).map(link => ({ ...link, external: aboutLinkKind(link.href) === 'external' })))
+const environments = computed(() => environmentRows(props.thread.environments).map(({ side, status }) => ({
+  side, status, href: status === '无效' ? undefined : filterHref('environment', side),
+})))
 const releaseSource = computed(() => props.thread.githubReleases && !props.thread.githubReleaseAssetPrefix
   ? 'https://github.com/' + props.thread.githubReleases.trim() + '/releases'
   : undefined)
@@ -55,7 +59,6 @@ async function showVersions() {
 const compatibility = computed(() => ([
   { filter: 'version', label: '游戏版本', values: props.thread.gameVersions },
   { filter: 'loader', label: '加载器', values: props.thread.loaders },
-  { filter: 'environment', label: '运行环境', values: props.thread.environments },
 ] as const).flatMap(({ filter, label, values }) => {
   if (!values?.length) return []
   return [{ filter, label, options: values.map(value => ({ value, href: filterHref(filter, value) })) }]
@@ -265,31 +268,21 @@ watch(() => props.revision, () => syncSaved(true))
 
       <div class="forum-thread-action-area">
         <div class="forum-thread-actions">
-          <a
-            v-if="primaryAction"
-            class="forum-thread-button forum-thread-button--primary"
-            :href="withBase(primaryAction.href)"
-            :target="fragmentTarget(primaryAction.href)"
-            @click="followDescriptionAnchor($event, primaryAction.href)"
-          >{{ primaryAction.label }}</a>
-          <button v-else-if="hasDownloads" type="button" class="forum-thread-button forum-thread-button--primary" @click="showVersions">
+          <button type="button" class="forum-thread-button forum-thread-button--primary" :disabled="!hasDownloads"
+            :title="hasDownloads ? '查看可下载的版本' : '暂无可下载的文件'" @click="showVersions">
             <ForumIcon name="download" />
             下载
           </button>
           <button type="button" class="forum-thread-button" aria-label="收藏" :aria-pressed="saved" @click="toggleSaved">
-            <span v-if="saved" aria-hidden="true">✓</span> {{ saved ? '已收藏' : '收藏' }}
+            <span class="vpi-heart" aria-hidden="true" />{{ saved ? '已收藏' : '收藏' }}
           </button>
           <details ref="moreActions" class="forum-thread-more" @keydown.esc.stop="closeMore(true)" @focusout="onMoreFocusOut">
-            <summary class="forum-thread-button">更多</summary>
+            <summary class="forum-thread-button"><span class="vpi-more-horizontal" aria-hidden="true" />更多</summary>
             <div class="forum-thread-popover">
-              <button type="button" @click="copyThreadLink">复制帖子链接</button>
-              <a
-                v-for="(link, index) in thread.links"
-                :key="`${link.href}-${index}`"
-                :href="withBase(link.href)"
-                :target="fragmentTarget(link.href)"
-                @click="followDescriptionAnchor($event, link.href); closeMore(true)"
-              >{{ link.label }}</a>
+              <button type="button" @click="copyThreadLink"><span class="vp-icon forum-thread-copy-icon" aria-hidden="true" />复制帖子链接</button>
+              <a v-if="thread.githubSource" :href="thread.githubSource" target="_blank" rel="noopener noreferrer" @click="closeMore(true)">
+                <span class="vpi-social-github" aria-hidden="true" />GitHub 源码
+              </a>
             </div>
           </details>
         </div>
@@ -366,7 +359,7 @@ watch(() => props.revision, () => syncSaved(true))
       </div>
 
       <aside class="forum-thread-rail" aria-label="帖子资料">
-        <section v-if="thread.game || compatibility.length" class="forum-thread-card">
+        <section v-if="thread.game || compatibility.length || environments.length" class="forum-thread-card">
           <h2>兼容性</h2>
           <dl class="forum-thread-compatibility">
             <div v-if="thread.game">
@@ -380,6 +373,15 @@ watch(() => props.revision, () => syncSaved(true))
                   <a v-if="href" class="forum-thread-chip" :href="href">{{ value }}</a>
                   <span v-else class="forum-thread-chip">{{ value }}</span>
                 </template>
+              </dd>
+            </div>
+            <div v-if="environments.length">
+              <dt>运行环境</dt>
+              <dd class="forum-thread-environments">
+                <div v-for="{ side, status, href } in environments" :key="side" class="forum-thread-side">
+                  <a v-if="href" :href="href" :aria-label="`筛选${side}帖子`">{{ side }}</a><span v-else>{{ side }}</span>
+                  <span class="forum-thread-side-status" :data-status="status">{{ status }}</span>
+                </div>
               </dd>
             </div>
           </dl>
@@ -407,33 +409,48 @@ watch(() => props.revision, () => syncSaved(true))
           </ul>
         </section>
 
-        <section class="forum-thread-card">
-          <h2>信息</h2>
-          <dl class="forum-thread-info">
-            <div v-if="thread.license">
-              <dt>许可证</dt>
-              <dd>
-                <a v-if="thread.license.href" :href="withBase(thread.license.href)" :target="fragmentTarget(thread.license.href)" @click="followDescriptionAnchor($event, thread.license.href)">{{ thread.license.name }}</a>
-                <span v-else>{{ thread.license.name }}</span>
-              </dd>
-            </div>
-            <div>
-              <dt>发布日期</dt>
-              <dd><time :datetime="thread.published">{{ thread.published }}</time></dd>
-            </div>
-            <div v-if="thread.updated">
-              <dt>更新日期</dt>
-              <dd><time :datetime="thread.updated">{{ thread.updated }}</time></dd>
-            </div>
-            <div v-for="(item, index) in thread.info" :key="`${item.label}-${index}`">
-              <dt>{{ item.label }}</dt>
-              <dd>
-                <a v-if="item.href" :href="withBase(item.href)" :target="fragmentTarget(item.href)" @click="followDescriptionAnchor($event, item.href)">{{ item.value }}</a>
-                <span v-else>{{ item.value }}</span>
-              </dd>
-            </div>
-          </dl>
-        </section>
+        <div class="forum-thread-info-stack">
+          <section class="forum-thread-card" :aria-labelledby="`${id}-info`">
+            <h2 :id="`${id}-info`">信息</h2>
+            <dl class="forum-thread-info">
+              <div v-if="disclosures.length" class="forum-thread-disclosures">
+                <dt>披露信息</dt>
+                <dd>
+                  <ul class="forum-thread-chips" role="list">
+                    <li v-for="tag in disclosures" :key="tag" class="forum-thread-chip">{{ tag }}</li>
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>许可证</dt>
+                <dd>
+                  <a v-if="thread.license?.href" :href="withBase(thread.license.href)" :target="fragmentTarget(thread.license.href)" @click="followDescriptionAnchor($event, thread.license.href)">{{ thread.license.name }}</a>
+                  <span v-else>{{ thread.license?.name || '未声明' }}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>发布日期</dt>
+                <dd><time :datetime="thread.published">{{ thread.published }}</time></dd>
+              </div>
+              <div>
+                <dt>更新日期</dt>
+                <dd><time :datetime="thread.updated ?? thread.published">{{ thread.updated ?? thread.published }}</time></dd>
+              </div>
+            </dl>
+          </section>
+
+          <section v-if="aboutLinks.length" class="forum-thread-card" :aria-labelledby="`${id}-about`">
+            <h2 :id="`${id}-about`">关于</h2>
+            <ul class="forum-thread-links" role="list">
+              <li v-for="{ label, href, external } in aboutLinks" :key="`${label}-${href}`">
+                <a :href="withBase(href)" :target="external ? '_blank' : fragmentTarget(href)"
+                  :rel="external ? 'noopener noreferrer' : undefined" @click="followDescriptionAnchor($event, href)">
+                  {{ label }}<span class="vpi-arrow-right" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
       </aside>
     </div>
   </article>

@@ -152,23 +152,22 @@ a.forum-thread-chip:hover {
   background: var(--thread-accent);
 }
 
-.forum-thread-button--primary:hover {
+.forum-thread-button--primary:not(:disabled):hover {
   color: var(--thread-surface);
   background: color-mix(in srgb, var(--thread-accent) 85%, var(--vp-c-text-1));
+}
+
+.forum-thread-button:disabled {
+  border-color: var(--thread-edge);
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  cursor: not-allowed;
 }
 
 .forum-thread-more summary { list-style: none; }
 .forum-thread-more summary::-webkit-details-marker { display: none; }
 
-.forum-thread-more summary::after {
-  inline-size: 0.37rem;
-  block-size: 0.37rem;
-  margin-inline-start: 0.1rem;
-  border-inline-end: 1.5px solid currentColor;
-  border-block-end: 1.5px solid currentColor;
-  transform: translateY(-0.1rem) rotate(45deg);
-  content: '';
-}
+.forum-thread-copy-icon { --icon: var(--vp-icon-copy); }
 
 .forum-thread-popover {
   position: absolute;
@@ -187,6 +186,9 @@ a.forum-thread-chip:hover {
 }
 
 .forum-thread-popover :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.5rem 0.65rem;
   border-radius: 0.4rem;
   font-size: 0.875rem;
@@ -286,8 +288,10 @@ a.forum-thread-chip:hover {
 
 .forum-thread-author-role { color: var(--vp-c-text-2); font-size: 0.8125rem; }
 
-.forum-thread-rail {
+.forum-thread-rail,
+.forum-thread-info-stack {
   display: grid;
+  align-content: start;
   gap: 0.7rem;
 }
 
@@ -319,6 +323,47 @@ a.forum-thread-chip:hover {
 }
 
 .forum-thread-info dd { margin: 0; font-size: 0.875rem; }
+
+.forum-thread-compatibility .forum-thread-environments {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: 0.35rem;
+}
+
+.forum-thread-side {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.forum-thread-side a:hover { color: var(--thread-accent); text-decoration: underline; }
+.forum-thread-side-status {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-default-soft);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.forum-thread-side-status[data-status='需装'] { color: var(--vp-c-green-1); background: var(--vp-c-green-soft); }
+.forum-thread-side-status[data-status='可选'] { color: var(--thread-accent); background: var(--thread-tint); }
+.forum-thread-info > .forum-thread-disclosures { grid-template-columns: minmax(0, 1fr); }
+.forum-thread-links { margin: 0; padding: 0; list-style: none; }
+.forum-thread-links li + li { border-top: 1px solid var(--thread-edge); }
+.forum-thread-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-block-size: 2.25rem;
+  padding: 0.3rem 0;
+  color: var(--thread-accent);
+  font-size: 0.875rem;
+}
+.forum-thread-links a:hover { text-decoration: underline; }
+.forum-thread-links .vpi-arrow-right { flex: none; }
+.forum-thread-links a[target='_blank'] .vpi-arrow-right { transform: rotate(-45deg); }
 .forum-thread-card :is(.forum-thread-authors, .forum-thread-info) a { color: var(--thread-accent); }
 .forum-thread-card :is(.forum-thread-authors, .forum-thread-info) a:hover { text-decoration: underline; }
 

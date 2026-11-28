@@ -9,6 +9,7 @@ forum:
   category: 数据包
   collection: Miaocraft
   game: Minecraft Java 版
+  environments: { 客户端: 无效, 服务端: 需装 }
   published: '2025-08-29'
   summary: 受伤后随机删除物品，可设为全员结算、随机结算或关闭。
   gameVersions:
@@ -32,16 +33,12 @@ forum:
       gameVersions:
         - 1.21.8
       notes: 共享发布 `20250829` 中，本包对应删物品 v0.2，测试游戏版本为 1.21.8。
+  githubSource: https://github.com/friends-xiaohuli/XX-when-damaged/tree/main/sdshswp
   links:
-    - label: 本数据包的 GitHub 源码
-      href: 'https://github.com/friends-xiaohuli/XX-when-damaged/tree/main/sdshswp'
     - label: 实况视频
       href: 'https://www.bilibili.com/video/BV13ohdz6ELi/'
     - label: 当受到伤害系列总览
       href: /doc/Minecraft#当受到伤害系列
-  info:
-    - label: 命名空间
-      value: hds
 ---
 
 # 受到伤害就删物品
@@ -67,6 +64,8 @@ forum:
 | `/scoreboard players set mode hds_set 0` | 关闭玩法 |
 
 ## 安装
+
+数据包命名空间：`hds`。
 
 适用于 Minecraft Java 版。将下载的 ZIP 放入对应存档的 `datapacks` 文件夹，再进入存档或用 `/reload` 重新加载。详细步骤见[如何安装数据包](/doc/help/mcfun#如何安装数据包)。
 

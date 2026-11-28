@@ -9,6 +9,7 @@ forum:
   category: 数据包
   collection: Miaocraft
   game: Minecraft Java 版
+  environments: { 客户端: 无效, 服务端: 需装 }
   published: '2026-03-05'
   summary: 每个区块对应一种随机状态效果；目前只使用原版药水效果。
   gameVersions:
@@ -36,14 +37,10 @@ forum:
       gameVersions:
         - 1.21.11
       published: '2026-03-05'
+  githubSource: https://github.com/friends-xiaohuli/ChunkCollection/tree/main/qkcs
   links:
-    - label: 本数据包的 GitHub 源码
-      href: 'https://github.com/friends-xiaohuli/ChunkCollection/tree/main/qkcs'
     - label: 灵感来源
       href: 'https://www.bilibili.com/video/BV1PwP7zSEJc'
-  info:
-    - label: 命名空间
-      value: qkcs
 ---
 
 # 区块测试-随机状态效果
@@ -59,5 +56,7 @@ forum:
 ![区块测试-随机状态效果的游戏截图](/assets/miaocraft/qkcs01.png)
 
 ## 安装
+
+数据包命名空间：`qkcs`。
 
 适用于 Minecraft Java 版。将下载的 ZIP 放入对应存档的 `datapacks` 文件夹，再进入存档或用 `/reload` 重新加载。详细步骤见[如何安装数据包](/doc/help/mcfun#如何安装数据包)。
