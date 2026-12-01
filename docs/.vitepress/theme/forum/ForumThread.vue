@@ -412,15 +412,12 @@ watch(() => props.revision, () => syncSaved(true))
         <div class="forum-thread-info-stack">
           <section class="forum-thread-card" :aria-labelledby="`${id}-info`">
             <h2 :id="`${id}-info`">信息</h2>
+            <ul v-if="disclosures.length" class="forum-thread-disclosures" role="list" aria-label="披露信息">
+              <li v-for="{ icon, label } in disclosures" :key="icon">
+                <ForumIcon :name="icon" /><span>{{ label }}</span>
+              </li>
+            </ul>
             <dl class="forum-thread-info">
-              <div v-if="disclosures.length" class="forum-thread-disclosures">
-                <dt>披露信息</dt>
-                <dd>
-                  <ul class="forum-thread-chips" role="list">
-                    <li v-for="tag in disclosures" :key="tag" class="forum-thread-chip">{{ tag }}</li>
-                  </ul>
-                </dd>
-              </div>
               <div>
                 <dt>许可证</dt>
                 <dd>

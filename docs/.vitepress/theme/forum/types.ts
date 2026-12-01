@@ -1,9 +1,9 @@
-import type { disclosureTags, installStatuses, runtimeEnvironments } from './metadata'
+import type { aiContentTypes, disclosureTags, installStatuses, runtimeEnvironments } from './metadata'
 
 export type ForumEnvironment = typeof runtimeEnvironments[number]
 export type ForumInstallStatus = typeof installStatuses[number]
 export type ForumEnvironments = Record<ForumEnvironment, ForumInstallStatus>
-export type ForumDisclosure = typeof disclosureTags[number]
+export type ForumDisclosure = typeof disclosureTags[number] | { 'AI 生成内容': (typeof aiContentTypes[number])[] }
 
 export interface ForumLink {
   label: string

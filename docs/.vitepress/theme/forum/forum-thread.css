@@ -348,7 +348,17 @@ a.forum-thread-chip:hover {
 }
 .forum-thread-side-status[data-status='需装'] { color: var(--vp-c-green-1); background: var(--vp-c-green-soft); }
 .forum-thread-side-status[data-status='可选'] { color: var(--thread-accent); background: var(--thread-tint); }
-.forum-thread-info > .forum-thread-disclosures { grid-template-columns: minmax(0, 1fr); }
+.forum-thread-disclosures {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.forum-thread-disclosures li { display: flex; align-items: flex-start; gap: 0.45rem; }
+.forum-thread-disclosures .forum-icon { margin-block-start: 0.15em; }
 .forum-thread-links { margin: 0; padding: 0; list-style: none; }
 .forum-thread-links li + li { border-top: 1px solid var(--thread-edge); }
 .forum-thread-links a {

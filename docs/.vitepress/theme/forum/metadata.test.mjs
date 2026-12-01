@@ -15,12 +15,45 @@ test('both runtime sides are explicit and optional installation differs from ine
   }
 })
 
-test('disclosures are optional, ordered tags without duplicate AI labels or arbitrary descriptions', () => {
+test('the nine optional disclosure categories use the public labels', () => {
+  const allowed = ['AI 生成内容', '生成式 AI 功能', '广告推广内容', '付费功能', '遥测功能',
+    '衍生内容', '光敏性癫痫警告', '与外部系统交互', '归档项目']
+  assert.deepEqual(disclosureTags, allowed)
+  validate({})
+  validate({ disclosures: [] })
   assert.deepEqual(resolveDisclosures(), [])
-  validate({ disclosures: [...disclosureTags] })
-  assert.deepEqual(resolveDisclosures(['AI 生成文本', 'AI 生成内容', 'AI 生成代码', 'AI 生成文本', '付费功能']),
-    ['AI 生成代码', 'AI 生成文本', '付费功能'])
-  assert.throws(() => validate({ disclosures: ['任意说明'] }), /forum\.disclosures/)
+  validate({ disclosures: allowed })
+  const rows = resolveDisclosures(allowed)
+  assert.equal(new Set(rows.map(row => row.icon)).size, rows.length)
+  assert.deepEqual(rows.map(row => row.label), ['包含AI所生成的内容', '包含生成AI式功能',
+    '包含广告推广内容', '包含付费功能', '包含遥测功能', '包含衍生内容', '光敏性癫痫警告', '与外部系统的交互', '归档项目'])
+})
+
+test('AI content subtypes combine into one line independently of other categories', () => {
+  for (const [selection, suffix] of [[[], '内容'], [['文本'], '文本'], [['代码'], '代码'], [['资产'], '资产'],
+    [['文本', '代码'], '代码和文本'], [['资产', '代码'], '代码和资产'], [['文本', '资产'], '资产和文本'],
+    [['文本', '资产', '代码'], '代码、资产和文本']]) {
+    const disclosures = [{ 'AI 生成内容': selection }]
+    validate({ disclosures })
+    assert.deepEqual(resolveDisclosures(disclosures), [{ icon: 'sparkles', label: `包含AI所生成的${suffix}` }])
+  }
+  assert.equal(resolveDisclosures(['AI 生成内容'])[0].label, '包含AI所生成的内容')
+  assert.deepEqual(resolveDisclosures([{ 'AI 生成内容': ['代码', '文本'] }, '付费功能']),
+    [{ icon: 'sparkles', label: '包含AI所生成的代码和文本' }, { icon: 'coin', label: '包含付费功能' }])
+})
+
+test('invalid inputs identify the post and field, and duplicate selections fail', () => {
+  for (const malformed of [null, '付费功能', { 'AI 生成内容': ['代码'] }]) {
+    assert.throws(() => validate({ disclosures: malformed }), /\/posts\/example: forum\.disclosures:/)
+  }
+  for (const bad of ['AI 生成代码', 'AI 生成资产', 'AI 生成文本', '代码', '任意说明', null, [],
+    { '广告推广内容': [] }, { 'AI 生成内容': '代码' }, { 'AI 生成内容': ['图片'] }, { 'AI 生成内容': [], note: '说明' }]) {
+    assert.throws(() => validate({ disclosures: ['遥测功能', bad] }), /\/posts\/example: forum\.disclosures\[1\]/)
+  }
+  for (const duplicates of [['归档项目', '归档项目'], ['AI 生成内容', { 'AI 生成内容': ['资产'] }],
+    [{ 'AI 生成内容': ['资产'] }, { 'AI 生成内容': ['文本'] }], [{ 'AI 生成内容': ['代码', '代码'] }]]) {
+    assert.throws(() => validate({ disclosures: duplicates }), /只能选择一次|子项不能重复/)
+  }
 })
 
 test('About accepts external sites, video links, internal pages and anchors independently of public source', () => {
