@@ -9,7 +9,7 @@ forum:
   category: 模组
   collection: Miaocraft
   published: '2026-11-26'
-  updated: '2026-12-02'
+  updated: '2026-12-03'
   summary: Minecraft 生存竞赛模组（开发中）。支持 1–4 支队伍，完成随机任务得分，触发限制扣分。
   thumbnail: /assets/miaocraft/alalisten/icon.png
   game: Minecraft Java 版
@@ -24,10 +24,10 @@ forum:
   disclosures:
     - AI 生成内容: [代码, 文本]
   links:
+    - label: 送审版本下载（蓝奏云，密码：hf7z）
+      href: https://wwazc.lanzoum.com/b0sz5ic9i
     - label: 原版数据包介绍
       href: /posts/Miaocraft/sctz-ywsj
-    - label: 开局指南
-      href: '#开一局'
   gallery:
     - src: https://iili.io/ofPBMfn.png
       alt: 对局画面中的任务栏与限制扣分弹窗

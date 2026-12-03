@@ -1,6 +1,6 @@
 ---
 title: 只要听话就不会死
-description: Minecraft Java 版多人数据包。生存过程中随机触发任务，事件点耗尽会被淘汰，直到只剩最后一名玩家。
+description: 已归档的 Minecraft Java 版多人数据包。新版《只要听话就不会死 2》（ALAlisten）已重构为 NeoForge 模组。
 layout: ForumLayout
 pageClass: forum-page
 outline: false
@@ -9,8 +9,8 @@ forum:
   category: 数据包
   collection: Miaocraft
   published: '2025-09-11'
-  updated: '2026-07-13'
-  summary: Minecraft Java 版多人数据包。生存过程中随机触发任务，事件点耗尽会被淘汰，直到只剩最后一名玩家。
+  updated: '2026-12-03'
+  summary: 多人生存中随机触发任务，事件点耗尽即淘汰。旧数据包已归档，新版为 NeoForge 模组《只要听话就不会死 2》（ALAlisten）。
   thumbnail: /assets/miaocraft/sctz-ywsj.png
   game: Minecraft Java 版
   gameVersions: ['1.21.4']
@@ -26,6 +26,8 @@ forum:
   githubReleases: friends-xiaohuli/sctz_ywsj
   githubSource: https://github.com/friends-xiaohuli/sctz_ywsj
   links:
+    - label: 新版模组：只要听话就不会死 2（ALAlisten）
+      href: /posts/Miaocraft/alalisten
     - label: 提交问题
       href: https://github.com/friends-xiaohuli/sctz_ywsj/issues
     - label: MC百科
@@ -72,10 +74,14 @@ forum:
 
 # 只要听话就不会死
 
+## 迁移说明
+
+**原数据包已归档。** 新开局请优先使用 [《只要听话就不会死 2》（ALAlisten）](/posts/Miaocraft/alalisten)。重构版是适配 **Minecraft Java 版 26.3** 的 **NeoForge 模组**，请按新版帖子中的模组安装说明操作。本页保留旧数据包的玩法、下载和更新记录。
+
 开源协议：[GNU Affero General Public License v3.0(GNU AGPL-3)](https://www.gnu.org/licenses/agpl-3.0.txt)（仅适用于此数据包）
 
-::: tip 适用版本
-已测试的游戏版本为 **Minecraft Java 版 1.21.4**。安装方法见 [数据包安装指南](/doc/help/mcfun#如何安装数据包)。
+::: warning 旧版数据包的版本限制
+本页介绍的数据包已在 **Minecraft Java 版 1.21.4** 测试。使用历史版本时，请按对应版本记录选择游戏版本；跨版本运行可能导致部分功能失效。旧版安装方法见[数据包安装指南](/doc/help/mcfun#如何安装数据包)。
 :::
 
 活下去已经够难了！？怎么还有这些离谱事件啊！！！
