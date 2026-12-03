@@ -74,17 +74,19 @@ forum:
 
 # 只要听话就不会死
 
-## 迁移说明
+活下去已经够难了！？怎么还有这些离谱事件啊！！！
 
-**原数据包已归档。** 新开局请优先使用 [《只要听话就不会死 2》（ALAlisten）](/posts/Miaocraft/alalisten)。重构版是适配 **Minecraft Java 版 26.3** 的 **NeoForge 模组**，请按新版帖子中的模组安装说明操作。本页保留旧数据包的玩法、下载和更新记录。
-
-开源协议：[GNU Affero General Public License v3.0(GNU AGPL-3)](https://www.gnu.org/licenses/agpl-3.0.txt)（仅适用于此数据包）
+> 开源协议：[GNU Affero General Public License v3.0(GNU AGPL-3)](https://www.gnu.org/licenses/agpl-3.0.txt)（仅适用于此数据包）
 
 ::: warning 旧版数据包的版本限制
 本页介绍的数据包已在 **Minecraft Java 版 1.21.4** 测试。使用历史版本时，请按对应版本记录选择游戏版本；跨版本运行可能导致部分功能失效。旧版安装方法见[数据包安装指南](/doc/help/mcfun#如何安装数据包)。
 :::
 
-活下去已经够难了！？怎么还有这些离谱事件啊！！！
+## 迁移说明
+
+**原数据包已归档。** 本页保留旧版的玩法、下载和更新记录。
+
+新开局推荐使用 [《只要听话就不会死 2》（ALAlisten）](/posts/Miaocraft/alalisten)。新版是适用于 Minecraft Java 版 **26.3** 的 NeoForge 模组。
 
 ## 玩法
 

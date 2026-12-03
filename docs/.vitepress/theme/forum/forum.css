@@ -56,6 +56,23 @@
   visibility: hidden;
 }
 
+/* Keep the lead paragraph flush with the panel padding, with or without a Markdown title. */
+.forum-article-body > div > p:first-child,
+.forum-article-body > div > h1:first-child + p {
+  margin-block-start: 0;
+}
+
+/* Compact only an H2 directly after the opening Markdown title, with no content between. */
+.forum-article-body > div > h1:first-child + h2 {
+  border-block-start: 0;
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
+.forum-article-body > div > h1:first-child + h2 > .header-anchor {
+  top: 0;
+}
+
 .forum-shell .vp-doc div[class*='language-'] {
   margin-inline: 0;
   border-radius: 0.55rem;
