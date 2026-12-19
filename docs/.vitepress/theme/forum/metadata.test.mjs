@@ -1,8 +1,39 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { aboutLinkKind, disclosureTags, environmentRows, resolveDisclosures, validateThreadMetadata } from './metadata.ts'
+import { aboutLinkKind, disclosureTags, environmentRows, resolveDisclosures, resolveExternalDownload, validateThreadMetadata } from './metadata.ts'
 
 const validate = fields => validateThreadMetadata(fields, '/posts/example')
+
+test('external downloads are opt-in, independent of release files and retain quoted codes', () => {
+  assert.equal(resolveExternalDownload(undefined, '/posts/example'), undefined)
+  const sources = [
+    { site: '示例云', href: 'https://cloud.example.org/file?id=1', code: '0031' },
+    { site: '备用站', href: 'https://mirror.example.org/build' },
+  ]
+  const download = resolveExternalDownload({ sources }, '/posts/example')
+  assert.equal(download.title, '站外下载')
+  assert.deepEqual(download.sources.map(({ site, host, code }) => [site, host, code]), [
+    ['示例云', 'cloud.example.org', '0031'], ['备用站', 'mirror.example.org', undefined],
+  ])
+  const externalDownload = { title: '送审版本', description: '请选择下载站。', sources }
+  validate({ externalDownload })
+  validate({ externalDownload, links: [{ label: '原版介绍', href: '/posts/original' }] })
+  validate({ externalDownload, githubReleases: 'team/project' })
+  assert.equal(resolveExternalDownload(externalDownload, '/posts/example').title, '送审版本')
+})
+
+test('external downloads require named HTTP(S) destinations and optional text codes', () => {
+  const valid = { site: '示例云', href: 'https://example.org/share' }
+  const sources = [valid]
+  for (const externalDownload of [null, {}, { sources: [] }, { sources: 'bad' },
+    { sources, title: ' ' }, { sources, description: 1 }]) {
+    assert.throws(() => validate({ externalDownload }), /\/posts\/example: forum\.externalDownload/)
+  }
+  for (const source of [null, {}, { ...valid, site: '  ' }, { ...valid, code: 31 }, { ...valid, code: '' },
+    ...['#file', '/posts/', '//example.org', 'javascript:alert(1)', 'https://', 'https://user@example.org'].map(href => ({ ...valid, href }))]) {
+    assert.throws(() => validate({ externalDownload: { sources: [valid, source] } }), /forum\.externalDownload\.sources\[1\]/)
+  }
+})
 
 test('both runtime sides are explicit and optional installation differs from ineffective', () => {
   const environments = { 客户端: '可选', 服务端: '需装' }

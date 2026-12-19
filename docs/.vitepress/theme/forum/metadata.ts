@@ -1,4 +1,4 @@
-import type { ForumDisclosure, ForumEnvironments, ForumThreadDetails } from './types'
+import type { ForumDisclosure, ForumEnvironments, ForumExternalDownload, ForumThreadDetails } from './types'
 
 export const runtimeEnvironments = ['客户端', '服务端'] as const
 export const installStatuses = ['需装', '可选', '无效'] as const
@@ -76,6 +76,31 @@ function isGitHubSource(href: string) {
   return url.origin === 'https://github.com' && /^\/[\w.-]+\/[\w.-]+(?:\/(?:tree|blob)\/.+)?\/?$/.test(url.pathname)
 }
 
+function hasText(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0
+}
+
+export function resolveExternalDownload(download: ForumExternalDownload | undefined, path: string) {
+  if (download === undefined) return undefined
+  const field = `${path}: forum.externalDownload`
+  if (!download || !Array.isArray(download.sources) || !download.sources.length) {
+    throw new Error(`${field}.sources: 至少填写一个站外下载地址。`)
+  }
+  for (const key of ['title', 'description'] as const) {
+    if (download[key] !== undefined && !hasText(download[key])) throw new Error(`${field}.${key}: 请填写非空文本。`)
+  }
+  const sources = download.sources.map((source, index) => {
+    const at = `${field}.sources[${index}]`
+    if (!hasText(source?.site)) throw new Error(`${at}.site: 请填写下载站名称。`)
+    if (aboutLinkKind(source.href) !== 'external') throw new Error(`${at}.href: 请填写完整的 HTTP(S) 站外地址。`)
+    if (source.code !== undefined && !hasText(source.code)) {
+      throw new Error(`${at}.code: 提取码请用引号包裹，没有提取码时省略此项。`)
+    }
+    return { ...source, host: new URL(source.href).host }
+  })
+  return { title: download.title ?? '站外下载', description: download.description, sources }
+}
+
 export function validateThreadMetadata(thread: ForumThreadDetails, path: string) {
   const invalid = (field: string, reason: string) => { throw new Error(`${path}: forum.${field}: ${reason}`) }
   const { environments, disclosures, githubSource, links } = thread
@@ -85,6 +110,7 @@ export function validateThreadMetadata(thread: ForumThreadDetails, path: string)
     invalid('environments', '客户端和服务端必须分别填写：需装、可选或无效。')
   }
   validateDisclosures(disclosures, path)
+  resolveExternalDownload(thread.externalDownload, path)
   if (githubSource !== undefined && !isGitHubSource(githubSource)) {
     invalid('githubSource', '填写公开 GitHub 源码仓库或其 tree/blob 地址。')
   }

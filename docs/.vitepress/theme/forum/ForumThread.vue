@@ -2,7 +2,7 @@
 import { withBase } from 'vitepress'
 import { computed, nextTick, onMounted, onUnmounted, ref, useId, useTemplateRef, watch } from 'vue'
 import { modCategory, modLoaders } from './forum-board-state'
-import { aboutLinkKind, environmentRows, isMiaocraftCollection, normalizeLabel, resolveDisclosures } from './metadata'
+import { aboutLinkKind, environmentRows, isMiaocraftCollection, normalizeLabel, resolveDisclosures, resolveExternalDownload } from './metadata'
 import { formatPostPath, readSavedPosts, savedPostsKey, writeSavedPosts } from './saved-posts'
 import ForumGallery from './ForumGallery.vue'
 import ForumIcon from './ForumIcon.vue'
@@ -32,6 +32,8 @@ const id = useId()
 const activeTab = ref<Tab>('description')
 const tabList = useTemplateRef<HTMLDivElement>('tabList')
 const descriptionPanel = useTemplateRef<HTMLElement>('descriptionPanel')
+const downloadDialog = useTemplateRef<HTMLDialogElement>('downloadDialog')
+const codeFeedback = ref<{ index: number; message: string }>()
 const moreActions = useTemplateRef<HTMLDetailsElement>('moreActions')
 const shareInput = useTemplateRef<HTMLInputElement>('shareInput')
 const feedback = ref('')
@@ -39,7 +41,9 @@ const shareUrl = ref('')
 const numberFormat = new Intl.NumberFormat('zh-CN')
 
 const totalDownloads = computed(() => props.releaseView.githubDownloads ?? props.thread.stats?.downloads)
-const hasDownloads = computed(() => props.releaseView.releases.some(release => release.download?.href || release.files?.some(file => file.href)))
+const externalDownload = computed(() => resolveExternalDownload(props.thread.externalDownload, props.postPath))
+const hasDownloads = computed(() => !!externalDownload.value ||
+  props.releaseView.releases.some(release => release.download?.href || release.files?.some(file => file.href)))
 const disclosures = computed(() => resolveDisclosures(props.thread.disclosures))
 const aboutLinks = computed(() => (props.thread.links ?? []).map(link => ({ ...link, external: aboutLinkKind(link.href) === 'external' })))
 const environments = computed(() => environmentRows(props.thread.environments).map(({ side, status }) => ({
@@ -49,13 +53,31 @@ const releaseSource = computed(() => props.thread.githubReleases && !props.threa
   ? 'https://github.com/' + props.thread.githubReleases.trim() + '/releases'
   : undefined)
 
-async function showVersions() {
+async function openDownloads() {
+  if (externalDownload.value) {
+    codeFeedback.value = undefined
+    downloadDialog.value?.showModal()
+    return
+  }
   activeTab.value = 'versions'
   await nextTick()
   const tab = document.getElementById(id + '-versions-tab')
   tab?.focus({ preventScroll: true })
   tab?.scrollIntoView({ block: 'nearest' })
 }
+
+async function copyCode(code: string, index: number) {
+  try {
+    await navigator.clipboard.writeText(code)
+    codeFeedback.value = { index, message: '提取码已复制' }
+  } catch {
+    const input = document.getElementById(`${id}-code-${index}`) as HTMLInputElement | null
+    input?.focus()
+    input?.select()
+    codeFeedback.value = { index, message: '请手动复制提取码' }
+  }
+}
+
 const compatibility = computed(() => ([
   { filter: 'version', label: '游戏版本', values: props.thread.gameVersions },
   { filter: 'loader', label: '加载器', values: props.thread.loaders },
@@ -269,7 +291,8 @@ watch(() => props.revision, () => syncSaved(true))
       <div class="forum-thread-action-area">
         <div class="forum-thread-actions">
           <button type="button" class="forum-thread-button forum-thread-button--primary" :disabled="!hasDownloads"
-            :title="hasDownloads ? '查看可下载的版本' : '暂无可下载的文件'" @click="showVersions">
+            :aria-haspopup="externalDownload ? 'dialog' : undefined"
+            :title="externalDownload?.title ?? (hasDownloads ? '查看可下载的版本' : '暂无可下载的文件')" @click="openDownloads">
             <ForumIcon name="download" />
             下载
           </button>
@@ -293,6 +316,42 @@ watch(() => props.revision, () => syncSaved(true))
         </label>
       </div>
     </header>
+
+    <dialog v-if="externalDownload" ref="downloadDialog" class="forum-download-dialog"
+      :aria-labelledby="`${id}-download-title`" :aria-describedby="`${id}-download-notice`" @click.self="downloadDialog?.close()">
+      <div class="forum-download-body">
+        <div class="forum-download-heading">
+          <ForumIcon name="download" />
+          <h2 :id="`${id}-download-title`">{{ externalDownload.title }}</h2>
+          <button type="button" aria-label="关闭下载窗口" autofocus @click="downloadDialog?.close()">
+            <svg width="18" height="18" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 3l10 10M13 3 3 13" />
+            </svg>
+          </button>
+        </div>
+        <p :id="`${id}-download-notice`">文件托管在站外，下载链接将在新标签页打开。</p>
+        <p v-if="externalDownload.description">{{ externalDownload.description }}</p>
+        <div v-for="({ site, host, href, code }, index) in externalDownload.sources" :key="`${index}-${href}`" class="forum-download-source">
+          <div class="forum-download-destination">
+            <div><strong>{{ site }}</strong><span>{{ host }}</span></div>
+            <a class="forum-thread-button forum-thread-button--primary" :href="href" target="_blank" rel="noopener noreferrer"
+              :aria-label="`前往${site}下载（新标签页）`">
+              前往下载<span class="vpi-arrow-right" aria-hidden="true" />
+            </a>
+          </div>
+          <template v-if="code">
+            <div class="forum-download-code">
+              <label :for="`${id}-code-${index}`">提取码</label>
+              <input :id="`${id}-code-${index}`" type="text" readonly :value="code" @copy.stop @selectstart.stop @contextmenu.stop />
+              <button type="button" :aria-label="`复制${site}提取码`" @click="copyCode(code, index)">
+                <span class="vp-icon forum-thread-copy-icon" aria-hidden="true" />复制
+              </button>
+            </div>
+            <p role="status">{{ codeFeedback?.index === index ? codeFeedback.message : '' }}</p>
+          </template>
+        </div>
+      </div>
+    </dialog>
 
     <div class="forum-thread-grid">
       <div class="forum-thread-main">

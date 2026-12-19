@@ -2,6 +2,19 @@
   display: none;
 }
 
+/* Reserve the same gutter before and during the lock, including for vw-based sizes. */
+html:has(.forum-download-dialog) {
+  scrollbar-gutter: stable;
+}
+
+html:has(.forum-download-dialog[open]) {
+  --forum-download-dim: 45%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  /* The reserved scrollbar gutter is painted by the root, outside ::backdrop. */
+  background-color: color-mix(in srgb, black var(--forum-download-dim), var(--vp-c-bg));
+}
+
 .forum-shell {
   --forum-accent: #146c8a;
   --forum-tint: color-mix(in srgb, var(--forum-accent) 9%, var(--vp-c-bg));

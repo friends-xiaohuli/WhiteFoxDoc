@@ -23,9 +23,13 @@ forum:
       href: https://github.com/friends-xiaohuli
   disclosures:
     - AI 生成内容: [代码, 文本]
+  externalDownload:
+    title: 送审版本下载
+    sources:
+      - site: 蓝奏云
+        href: https://wwazc.lanzoum.com/b0sz5ic9i
+        code: 'hf7z'
   links:
-    - label: 送审版本下载（蓝奏云，密码：hf7z）
-      href: https://wwazc.lanzoum.com/b0sz5ic9i
     - label: 原版数据包介绍
       href: /posts/Miaocraft/sctz-ywsj
   gallery:

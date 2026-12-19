@@ -10,6 +10,12 @@ export interface ForumLink {
   href: string
 }
 
+export interface ForumExternalDownload {
+  title?: string
+  description?: string
+  sources: { site: string; href: string; code?: string }[]
+}
+
 export interface ForumAuthor {
   name: string
   role?: string
@@ -89,6 +95,7 @@ export interface ForumThreadDetails {
   license?: { name: string; href?: string }
   disclosures?: ForumDisclosure[]
   githubSource?: string
+  externalDownload?: ForumExternalDownload
   links?: ForumLink[]
   gallery?: ForumImage[]
   changelog?: ForumChange[]
