@@ -1,19 +1,72 @@
 import MarkdownIt from 'markdown-it'
+import taskLists from 'markdown-it-task-lists'
 import type { ForumRelease, ForumReleaseFile, ForumReleaseView, ForumThreadDetails } from './types'
 
 // Release notes are data, not Vue templates or trusted HTML. Use a standalone
 // renderer with no VitePress snippets, HTML, or executable syntax extensions.
 const markdown = new MarkdownIt({ html: false, breaks: true, linkify: true })
+  .use(taskLists)
 markdown.linkify.set({ fuzzyLink: false })
+// Recognize www. links without turning file names and tags into domains.
+markdown.linkify.add('www.', {
+  validate: (text, pos, self) => self.testSchemaAt(text, '//', pos),
+  normalize: match => { match.url = 'http://' + match.raw },
+})
 const validateDefault = markdown.validateLink.bind(markdown)
 markdown.validateLink = url => validateDefault(url) && !/^data:/i.test(url)
 
-function renderNotes(notes: string, base?: string) {
+// Older releases omit the space in "1.修复". Only change paragraph lines;
+// a leading version number, fenced/indented code or a table must stay literal.
+const compactMarker = /^((?: {0,3}>[ \t]?)* {0,3})(\d{1,9})\.(?=[^\s.])/m
+
+function hasItemNumber(line: string | undefined, indent: string, number: number) {
+  const prefix = indent + number + '.'
+  return line?.startsWith(prefix) && /[^\d.]/.test(line.charAt(prefix.length))
+}
+
+function parseNotes(notes: string) {
   const env = {}
   const tokens = markdown.parse(notes, env)
+  if (!compactMarker.test(notes)) return { tokens, env }
+
+  const lines = notes.split(/\r\n?|\n/)
+  let changed = false
+  for (const [index, token] of tokens.entries()) {
+    if (token.type !== 'inline' || !token.map || tokens[index - 1]?.type !== 'paragraph_open') continue
+    const [start, end] = token.map
+    // Don't rewrite a newline swallowed by a multiline code span or link.
+    const breaks = token.children?.filter(t => t.type === 'softbreak' || t.type === 'hardbreak').length
+    if (breaks !== end - start - 1) continue
+    for (let i = start; i < end; i++) {
+      const match = compactMarker.exec(lines[i])
+      if (!match) continue
+      const [marker, indent, digits] = match
+      const text = lines[i].slice(marker.length)
+      if (/^\d/.test(text)) {
+        // "6.1.20.5版本代号修复" is only an item between clear markers 5 and 7.
+        const n = Number(digits)
+        if (!hasItemNumber(lines[i - 1], indent, n - 1) || !hasItemNumber(lines[i + 1], indent, n + 1)) continue
+      }
+      lines[i] = marker + ' ' + text
+      changed = true
+    }
+  }
+  if (!changed) return { tokens, env }
+  const normalizedEnv = {}
+  return { tokens: markdown.parse(lines.join('\n'), normalizedEnv), env: normalizedEnv }
+}
+
+function renderNotes(notes: string, base?: string, custom = false) {
+  const { tokens, env } = parseNotes(notes)
+  // Fit the source heading hierarchy below the release title. A source
+  // starting at ### already fits and should not become an h5.
+  const offset = 3 - tokens.reduce((level, token) =>
+    token.type === 'heading_open' ? Math.min(level, Number(token.tag.slice(1))) : level, 3)
+  const addHeading = custom && tokens.length > 0 && !tokens.some((token, index) =>
+    token.type === 'heading_open' && token.level === 0 && tokens[index + 1]?.content.trim() === '更新日志')
   for (const token of tokens) {
     if (token.type === 'heading_open' || token.type === 'heading_close') {
-      token.tag = 'h' + Math.min(6, Number(token.tag.slice(1)) + 2)
+      token.tag = 'h' + Math.min(6, Number(token.tag.slice(1)) + offset)
     }
   }
   if (base) {
@@ -31,7 +84,7 @@ function renderNotes(notes: string, base?: string) {
       }
     }
   }
-  return markdown.renderer.render(tokens, markdown.options, env)
+  return (addHeading ? markdown.render('### 更新日志') : '') + markdown.renderer.render(tokens, markdown.options, env)
 }
 
 function sumAttachmentDownloads(files: readonly ForumReleaseFile[]) {
@@ -49,13 +102,18 @@ export function prepareReleaseView(
   releases: ForumRelease[],
   githubReleases: ForumRelease[] = [],
 ): ForumReleaseView {
+  // A local tag may supply only compatibility metadata, keeping GitHub's notes.
+  const syncedNotes = new Set(githubReleases.map(release => release.version))
+  for (const release of thread.releases ?? []) {
+    if (release.notes !== undefined) syncedNotes.delete(release.version)
+  }
   return {
     githubDownloads: sumAttachmentDownloads(githubReleases.flatMap(release => release.files ?? [])),
     releases: releases.map(({ notes, name, channel, ...release }) => ({
       ...release,
       name: name || release.version,
       channel: channel ?? 'Release',
-      notesHtml: notes ? renderNotes(notes, release.href) : undefined,
+      notesHtml: notes?.trim() ? renderNotes(notes, release.href, !syncedNotes.has(release.version)) : undefined,
       downloads: release.downloads ?? sumAttachmentDownloads(release.files ?? []),
     })),
     changelog: (thread.changelog ?? []).map(({ notes, ...change }) => ({ ...change, notesHtml: renderNotes(notes) })),

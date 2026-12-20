@@ -1,11 +1,9 @@
-// Confetti.vue
 <script setup lang="ts">
-import confetti from "canvas-confetti";
+import { onMounted } from 'vue'
 
-/* 纸屑 */
-confetti({
-  particleCount: 100,
-  spread: 170,
-  origin: { y: 0.6 },
-});
+onMounted(async () => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const { default: confetti } = await import('canvas-confetti')
+  confetti({ particleCount: 100, spread: 170, origin: { y: 0.6 } })
+})
 </script>

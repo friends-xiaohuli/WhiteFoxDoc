@@ -7,6 +7,7 @@ import { paginationItems, uniqueLabels } from './forum-board-state'
 import type { ForumLink, ForumReleaseChannel, ForumReleaseView } from './types'
 
 type Release = ForumReleaseView['releases'][number]
+type Panel = 'notes' | 'files'
 
 const props = defineProps<{
   mode: 'changelog' | 'versions'
@@ -18,7 +19,7 @@ const channels = ['Release', 'Beta', 'Alpha'] as const
 const channel = ref<ForumReleaseChannel | ''>('')
 const gameVersion = ref('')
 const currentPage = ref(1)
-const expanded = ref<string>()
+const expanded = ref<{ version: string; panel: Panel }>()
 const detailId = useId()
 const pageSize = 20
 const number = new Intl.NumberFormat('zh-CN')
@@ -32,10 +33,11 @@ function mainDownload(release: Release): ForumLink | undefined {
   return undefined
 }
 
-const releases = computed(() => props.data.releases.map(release => ({
-  ...release,
-  mainDownload: mainDownload(release),
-})))
+const releases = computed(() => props.data.releases.map(release => {
+  const primary = mainDownload(release)
+  const choices = release.files?.filter(file => file.href !== primary?.href) ?? []
+  return { ...release, mainDownload: primary, choices }
+}))
 
 const changelog = computed(() => [
   ...releases.value.map(release => ({
@@ -80,14 +82,12 @@ function goToPage(page: number) {
   expanded.value = undefined
 }
 
-function showDetails(version: string) {
-  expanded.value = expanded.value === version ? undefined : version
+function isOpen(version: string, panel: Panel) {
+  return expanded.value?.version === version && expanded.value.panel === panel
 }
 
-function formatSize(bytes: number) {
-  if (bytes < 1024) return number.format(bytes) + ' B'
-  if (bytes < 1024 * 1024) return number.format(Math.round(bytes / 102.4) / 10) + ' KiB'
-  return number.format(Math.round(bytes / (1024 * 102.4)) / 10) + ' MiB'
+function togglePanel(version: string, panel: Panel) {
+  expanded.value = isOpen(version, panel) ? undefined : { version, panel }
 }
 </script>
 
@@ -178,25 +178,46 @@ function formatSize(bytes: number) {
               <td role="cell" data-label="下载量"><span v-if="release.downloads !== undefined">{{ number.format(release.downloads) }}</span><span v-else class="forum-release-muted">—</span></td>
               <td role="cell" class="forum-version-actions">
                 <div class="forum-version-controls">
-                  <a v-if="release.mainDownload" class="forum-release-link forum-release-download" :href="withBase(release.mainDownload.href)" :aria-label="'下载 ' + release.version">
+                  <a
+                    v-if="release.href" class="forum-version-action" :href="withBase(release.href)"
+                    target="_blank" rel="noopener noreferrer" title="在新标签页打开原始发布" :aria-label="'查看原始发布 ' + release.version"
+                  >
+                    <ForumIcon name="external" />
+                    <span>查看原始发布</span>
+                  </a>
+                  <a
+                    v-if="release.mainDownload" class="forum-version-action" :href="withBase(release.mainDownload.href)"
+                    title="下载" :aria-label="'下载 ' + release.version"
+                  >
                     <ForumIcon name="download" />
                     <span>下载</span>
                   </a>
-                  <button v-if="release.files?.length || release.notesHtml || release.href" type="button" class="forum-version-details" :aria-expanded="expanded === release.version" :aria-controls="expanded === release.version ? detailId : undefined" :aria-label="'版本详情 ' + release.version" @click="showDetails(release.version)">{{ release.files?.length && !release.mainDownload ? '选择文件' : '详情' }}</button>
-                  <span v-else-if="!release.mainDownload" class="forum-release-muted">—</span>
+                  <button
+                    v-if="release.choices.length" type="button" class="forum-version-action"
+                    title="选择下载文件" :aria-label="'选择文件下载 ' + release.version"
+                    :aria-expanded="isOpen(release.version, 'files')" :aria-controls="isOpen(release.version, 'files') ? detailId : undefined"
+                    @click="togglePanel(release.version, 'files')"
+                  >
+                    <ForumIcon :name="release.mainDownload ? 'archive' : 'download'" />
+                    <span>选择文件</span>
+                  </button>
+                  <button
+                    v-if="release.notesHtml" type="button" class="forum-version-action forum-version-details"
+                    :aria-expanded="isOpen(release.version, 'notes')" :aria-controls="isOpen(release.version, 'notes') ? detailId : undefined"
+                    :aria-label="'版本详情 ' + release.version" @click="togglePanel(release.version, 'notes')"
+                  >详情</button>
+                  <span v-if="!release.href && !release.mainDownload && !release.choices.length && !release.notesHtml" class="forum-release-muted">—</span>
                 </div>
               </td>
             </tr>
-            <tr v-if="expanded === release.version" class="forum-version-detail" role="row">
+            <tr v-if="expanded?.version === release.version" class="forum-version-detail" role="row">
               <td :id="detailId" colspan="6" role="cell">
-                <ul v-if="release.files?.length" class="forum-version-files" aria-label="本版本的发布文件">
-                  <li v-for="file in release.files" :key="file.href">
+                <ul v-if="expanded.panel === 'files'" class="forum-version-files" aria-label="选择下载文件">
+                  <li v-for="file in release.choices" :key="file.href">
                     <a class="forum-release-link" :href="withBase(file.href)">{{ file.name }}</a>
-                    <span v-if="file.size !== undefined" class="forum-release-muted">{{ formatSize(file.size) }}</span>
                   </li>
                 </ul>
-                <a v-if="release.href" class="forum-release-link" :href="withBase(release.href)">查看原始发布 ↗</a>
-                <div v-if="release.notesHtml" class="vp-doc forum-release-notes" v-html="release.notesHtml" />
+                <div v-else class="vp-doc forum-release-notes" v-html="release.notesHtml" />
               </td>
             </tr>
           </template>
