@@ -179,18 +179,16 @@ function togglePanel(version: string, panel: Panel) {
               <td role="cell" class="forum-version-actions">
                 <div class="forum-version-controls">
                   <a
-                    v-if="release.href" class="forum-version-action" :href="withBase(release.href)"
+                    v-if="release.href" class="forum-version-action forum-version-action--icon" :href="withBase(release.href)"
                     target="_blank" rel="noopener noreferrer" title="在新标签页打开原始发布" :aria-label="'查看原始发布 ' + release.version"
                   >
                     <ForumIcon name="external" />
-                    <span>查看原始发布</span>
                   </a>
                   <a
-                    v-if="release.mainDownload" class="forum-version-action" :href="withBase(release.mainDownload.href)"
+                    v-if="release.mainDownload" class="forum-version-action forum-version-action--icon" :href="withBase(release.mainDownload.href)"
                     title="下载" :aria-label="'下载 ' + release.version"
                   >
                     <ForumIcon name="download" />
-                    <span>下载</span>
                   </a>
                   <button
                     v-if="release.choices.length" type="button" class="forum-version-action"
