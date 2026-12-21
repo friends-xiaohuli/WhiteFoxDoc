@@ -69,6 +69,7 @@ export interface ForumReleaseView {
     name: string
     channel: ForumReleaseChannel
     notesHtml?: string
+    changelogHtml?: string
   })[]
   changelog: (Omit<ForumChange, 'notes'> & { notesHtml: string })[]
 }

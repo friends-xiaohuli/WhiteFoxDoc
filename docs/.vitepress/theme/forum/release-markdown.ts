@@ -56,6 +56,36 @@ function parseNotes(notes: string) {
   return { tokens: markdown.parse(lines.join('\n'), normalizedEnv), env: normalizedEnv }
 }
 
+type NoteTokens = ReturnType<typeof parseNotes>['tokens']
+
+function changelogBody(tokens: NoteTokens) {
+  const heading = tokens.findIndex((token, i) => {
+    if (token.type !== 'heading_open' || token.level !== 0) return false
+    const label = tokens[i + 1].children?.map(child => child.content).join('').trim() ?? ''
+    return /^(?:更新日志|change ?log|what['’]s changed)\s*[:：]?$/i.test(label)
+  })
+  if (heading === -1) return tokens
+
+  // A later heading can be deeper (e.g. "# 更新日志" followed by "### 后续更新计划").
+  // Keep complete lists, including nested formatting, but not trailing release metadata.
+  const lists: NoteTokens = []
+  let listStart = -1
+  let paragraph = -1
+  for (let i = heading + 3; i < tokens.length; i++) {
+    const { type, level } = tokens[i]
+    if (level !== 0) continue
+    if (type === 'heading_open' || type === 'hr') break
+    if (type === 'paragraph_open' && paragraph === -1) paragraph = i
+    if (type === 'ordered_list_open' || type === 'bullet_list_open') listStart = i
+    if (type === 'ordered_list_close' || type === 'bullet_list_close') {
+      lists.push(...tokens.slice(listStart, i + 1))
+    }
+  }
+  // Some releases have only a short prose fix or announcement.
+  if (!lists.length && paragraph !== -1) return tokens.slice(paragraph, paragraph + 3)
+  return lists
+}
+
 function renderNotes(notes: string, base?: string, custom = false) {
   const { tokens, env } = parseNotes(notes)
   // Fit the source heading hierarchy below the release title. A source
@@ -84,7 +114,12 @@ function renderNotes(notes: string, base?: string, custom = false) {
       }
     }
   }
-  return (addHeading ? markdown.render('### 更新日志') : '') + markdown.renderer.render(tokens, markdown.options, env)
+  const body = markdown.renderer.render(tokens, markdown.options, env)
+  const changes = changelogBody(tokens)
+  return {
+    notesHtml: (addHeading ? markdown.render('### 更新日志') : '') + body,
+    changelogHtml: changes === tokens ? body : markdown.renderer.render(changes, markdown.options, env),
+  }
 }
 
 function sumAttachmentDownloads(files: readonly ForumReleaseFile[]) {
@@ -113,9 +148,9 @@ export function prepareReleaseView(
       ...release,
       name: name || release.version,
       channel: channel ?? 'Release',
-      notesHtml: notes?.trim() ? renderNotes(notes, release.href, !syncedNotes.has(release.version)) : undefined,
+      ...(notes?.trim() ? renderNotes(notes, release.href, !syncedNotes.has(release.version)) : {}),
       downloads: release.downloads ?? sumAttachmentDownloads(release.files ?? []),
     })),
-    changelog: (thread.changelog ?? []).map(({ notes, ...change }) => ({ ...change, notesHtml: renderNotes(notes) })),
+    changelog: (thread.changelog ?? []).map(({ notes, ...change }) => ({ ...change, notesHtml: renderNotes(notes).changelogHtml })),
   }
 }

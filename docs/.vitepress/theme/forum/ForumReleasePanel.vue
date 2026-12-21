@@ -40,7 +40,7 @@ const releases = computed(() => props.data.releases.map(release => {
 }))
 
 const changelog = computed(() => [
-  ...releases.value.map(release => ({
+  ...props.data.releases.map(release => ({
     id: 'version-' + release.version,
     title: release.name,
     version: release.version,
@@ -48,15 +48,13 @@ const changelog = computed(() => [
     channel: release.channel,
     author: release.author,
     href: release.href,
-    download: release.mainDownload,
-    notesHtml: release.notesHtml,
+    notesHtml: release.changelogHtml,
   })),
   ...props.data.changelog.map((change, index) => ({
     ...change,
     id: 'change-' + index,
     author: undefined,
     href: undefined,
-    download: undefined,
   })),
 ].sort((a, b) => (b.published ?? '').localeCompare(a.published ?? '')))
 
@@ -126,20 +124,14 @@ function togglePanel(version: string, panel: Panel) {
 
     <ol v-if="mode === 'changelog' && visibleChanges.length" class="forum-release-timeline" role="list">
       <li v-for="entry in visibleChanges" :key="entry.id" class="forum-release-event" :data-channel="entry.channel">
-        <div class="forum-release-event-header">
-          <div class="forum-release-identity">
-            <h2><a v-if="entry.href" :href="withBase(entry.href)">{{ entry.title }}</a><template v-else>{{ entry.title }}</template></h2>
-            <span v-if="entry.version && entry.version !== entry.title" class="forum-release-tag">{{ entry.version }}</span>
-            <span v-if="entry.channel" class="forum-release-badge">{{ entry.channel }}</span>
-            <span v-if="entry.author" class="forum-release-muted">
-              <a v-if="entry.author.href" :href="withBase(entry.author.href)">{{ entry.author.name }}</a><template v-else>{{ entry.author.name }}</template>
-            </span>
-            <time v-if="entry.published" :datetime="entry.published">{{ formatForumDate(entry.published) }}</time>
-          </div>
-          <a v-if="entry.download" :href="withBase(entry.download.href)" class="forum-release-link forum-release-download" :aria-label="'下载 ' + entry.title">
-            <ForumIcon name="download" />
-            <span>{{ entry.download.label }}</span>
-          </a>
+        <div class="forum-release-identity">
+          <h2 v-if="entry.title !== '更新日志'"><a v-if="entry.href" :href="withBase(entry.href)">{{ entry.title }}</a><template v-else>{{ entry.title }}</template></h2>
+          <span v-if="entry.version && entry.version !== entry.title" class="forum-release-tag">{{ entry.version }}</span>
+          <span v-if="entry.channel" class="forum-release-badge">{{ entry.channel }}</span>
+          <span v-if="entry.author" class="forum-release-muted">
+            <a v-if="entry.author.href" :href="withBase(entry.author.href)">{{ entry.author.name }}</a><template v-else>{{ entry.author.name }}</template>
+          </span>
+          <time v-if="entry.published" :datetime="entry.published">{{ formatForumDate(entry.published) }}</time>
         </div>
         <!-- HTML here is produced by the standalone Markdown renderer with raw HTML disabled. -->
         <div v-if="entry.notesHtml" class="vp-doc forum-release-notes" v-html="entry.notesHtml" />

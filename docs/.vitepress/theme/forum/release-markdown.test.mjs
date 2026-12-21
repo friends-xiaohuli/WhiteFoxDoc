@@ -4,9 +4,13 @@ import { prepareReleaseView } from './release-markdown.ts'
 
 const version = 'v1.2'
 const href = 'https://github.com/example/project/releases/tag/v1.2'
-function github(notes) {
+function githubRelease(notes) {
   const releases = [{ version, href, notes }]
-  return prepareReleaseView({}, releases, releases).releases[0].notesHtml
+  return prepareReleaseView({}, releases, releases).releases[0]
+}
+
+function github(notes) {
+  return githubRelease(notes).notesHtml
 }
 
 test('numbering with and without a space produces the same ordered list and inline formatting', () => {
@@ -69,10 +73,12 @@ test('custom release notes get exactly one h3, without adding titles to empty or
     const releases = [{ version, notes }]
     const view = prepareReleaseView({ releases }, releases)
     assert.equal(view.releases[0].notesHtml, '<h3>更新日志</h3>\n<ul>\n<li>更新</li>\n</ul>\n')
+    assert.equal(view.releases[0].changelogHtml, '<ul>\n<li>更新</li>\n</ul>\n')
     assert.equal(releases[0].notes, notes)
   }
   const view = prepareReleaseView({ changelog: [{ title: '说明', notes: '正文' }] }, [{ version, notes: '  ' }])
   assert.equal(view.releases[0].notesHtml, undefined)
+  assert.equal(view.releases[0].changelogHtml, undefined)
   assert.equal(view.changelog[0].notesHtml, '<p>正文</p>\n')
 })
 
@@ -83,4 +89,38 @@ test('a local compatibility patch keeps upstream headings, an explicit notes ove
   assert.equal(view(local).notesHtml, '<p>原始说明</p>\n<h3>更新日志</h3>\n<ol>\n<li>修复</li>\n</ol>\n')
   assert.equal(view({ ...local, notes: '项目说明' }).notesHtml, '<h3>更新日志</h3>\n<p>项目说明</p>\n')
   assert.equal(upstream[0].notes, '原始说明\n\n# 更新日志\n\n1.修复')
+})
+
+test('timeline isolates just the change list even when a later heading is deeper', () => {
+  const notes = [
+    '**语义化版本：v1.2**', '- 运行要求', '# 更新日志', '更新内容如下',
+    '1.修复 **问题**\n2. 新增 [文档](./guide)', '**目前事件数量169个**',
+    '### 后续更新计划', '1.下一步', '## 其他下载地址', '- 备用下载', '**Full Changelog**',
+  ].join('\n\n')
+  const { notesHtml, changelogHtml } = githubRelease(notes)
+  assert.equal(changelogHtml, '<ol>\n<li>修复 <strong>问题</strong></li>\n<li>新增 <a href="https://github.com/example/project/releases/tag/guide">文档</a></li>\n</ol>\n')
+  for (const part of ['语义化版本', '运行要求', '<h3>更新日志</h3>', changelogHtml, '目前事件数量', '后续更新计划', '下一步', '其他下载地址', '备用下载', 'Full Changelog']) {
+    assert.ok(notesHtml.includes(part), part)
+  }
+})
+
+test('timeline preserves nested lists, task items and reference links outside the section', () => {
+  const list = '- [x] 完成\n  - [链接][docs]\n  - `代码`\n\n1. 新增\n2. 修复'
+  const refs = '[docs]: https://example.org/guide'
+  for (const heading of ['### **更新日志**', '更新日志\n---', '## Changelog', "## What's Changed"]) {
+    const notes = ['~~~\n# 更新日志\n~~~', '> # 更新日志\n> - 引用', heading, list, '## 其他', refs].join('\n\n')
+    assert.equal(githubRelease(notes).changelogHtml, github(list + '\n\n' + refs))
+  }
+})
+
+test('timeline handles prose, empty sections and releases without an explicit changelog', () => {
+  assert.equal(githubRelease('# 更新日志\n\n修复了**启动**问题。\n\n目前事件数量 30\n\n## 下载\n\n地址').changelogHtml,
+    '<p>修复了<strong>启动</strong>问题。</p>\n')
+  assert.equal(githubRelease('# 更新日志\n\n### 后续更新计划\n\n- 计划').changelogHtml, '')
+  for (const text of ['普通说明\n\n- 项目', '> # 更新日志\n> - 示例', '~~~\n# 更新日志\n~~~\n\n- 说明', '# 后续更新日志计划\n\n- 计划']) {
+    const release = githubRelease(text)
+    assert.equal(release.changelogHtml, release.notesHtml)
+  }
+  const changelog = [{ title: '体验优化', notes: '### 更新日志\n\n- 改进\n\n## 下载\n\n链接' }]
+  assert.deepEqual(prepareReleaseView({ changelog }, []).changelog, [{ title: '体验优化', notesHtml: '<ul>\n<li>改进</li>\n</ul>\n' }])
 })
