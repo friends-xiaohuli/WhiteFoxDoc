@@ -42,7 +42,7 @@ forum:
     - src: https://iili.io/ofPk5nj.png
       alt: 进入苍白之园和竹林时，屏幕提示已解锁群系任务
       title: 解锁群系任务
-    - src: https://iili.io/UZ8h1aDn.png
+    - src: https://iili.io/B452XaMW.png
       alt: 队伍技能树的四个分支，红队剩余 3 点，当前选中「焚天」
       title: 队伍技能树
     - src: https://iili.io/ofPkuwu.png
@@ -213,7 +213,7 @@ forum:
 
 比赛每进行 **120 秒** 获得 1 个技能点，本队完成加分任务每累计获得 **5 分** 再得 1 点。两种奖励可以同时获得，扣分不会减少技能点。
 
-[![队伍技能树的四个分支，红队剩余 3 点，当前选中「焚天」](https://iili.io/UZ8h1aDn.png){width=500}](https://freeimage.host/Rj3shsZe)
+![队伍技能树的四个分支，红队剩余 3 点，当前选中「焚天」](https://iili.io/B452XaMW.png){width=820}
 
 | 分支 | 可解锁的能力 |
 | --- | --- |
